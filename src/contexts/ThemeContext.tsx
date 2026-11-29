@@ -33,10 +33,12 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     detectInitialThemePreference(null),
   )
 
-  useEffect(() => {
-    if (loading) return
+  // Per account: read again once auth has settled, and whenever the account changes.
+  const [readFor, setReadFor] = useState<string | null>()
+  if (!loading && readFor !== userId) {
+    setReadFor(userId)
     setPreferenceState(detectInitialThemePreference(userId))
-  }, [userId, loading])
+  }
 
   const effectiveTheme = useMemo(() => resolveEffectiveTheme(preference), [preference])
 

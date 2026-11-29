@@ -70,7 +70,7 @@ function BoardSection({
 export function Goals() {
   const { t } = useTranslation()
   const navigate = useNavigate()
-  const currentYear = new Date().getFullYear()
+  const [currentYear] = useState(() => new Date().getFullYear())
   const [yearFilter, setYearFilter] = useState(currentYear)
   const [entryToDelete, setEntryToDelete] = useState<GoalBoardEntry | null>(null)
   const [deleting, setDeleting] = useState(false)

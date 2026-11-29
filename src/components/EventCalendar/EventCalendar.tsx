@@ -93,7 +93,7 @@ export function EventCalendar({
   ownerId = null,
 }: EventCalendarProps) {
   const { t } = useTranslation()
-  const today = new Date()
+  const [today] = useState(() => new Date())
   const [viewMonth, setViewMonth] = useState(() => startOfMonth(initialMonth ?? today))
   const [selectedDate, setSelectedDate] = useState<Date | null>(null)
 

@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import corredorMontanha from '../../../assets/empty-hero.webp'
@@ -150,7 +150,7 @@ export function NextEventCard({
   projection,
 }: NextEventCardProps) {
   const { t, i18n } = useTranslation()
-  const today = new Date()
+  const [today] = useState(() => new Date())
 
   if (!event) return <EmptyHero />
 

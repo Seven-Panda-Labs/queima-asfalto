@@ -20,21 +20,25 @@ const approvedState: AccountStatusState = {
   canAccessApp: true,
 }
 
+const loadingState: AccountStatusState = {
+  loading: true,
+  status: 'approved',
+  canAccessApp: false,
+}
+
 export function useAccountStatus(userId: string | undefined): AccountStatusState {
   const approvalEnabled = isAccountApprovalEnabled()
-  const [state, setState] = useState<AccountStatusState>(() =>
-    approvalEnabled
-      ? { loading: true, status: 'approved', canAccessApp: false }
-      : approvedState,
-  )
+  const watchedId = approvalEnabled ? userId : undefined
+  const [state, setState] = useState(watchedId ? loadingState : approvedState)
+
+  const [watching, setWatching] = useState(watchedId)
+  if (watching !== watchedId) {
+    setWatching(watchedId)
+    setState(watchedId ? loadingState : approvedState)
+  }
 
   useEffect(() => {
-    if (!approvalEnabled || !userId) {
-      setState(approvedState)
-      return
-    }
-
-    setState({ loading: true, status: 'approved', canAccessApp: false })
+    if (!approvalEnabled || !userId) return
 
     return onSnapshot(
       doc(db, 'users', userId),
@@ -47,7 +51,7 @@ export function useAccountStatus(userId: string | undefined): AccountStatusState
         })
       },
       () => {
-        setState({ loading: true, status: 'approved', canAccessApp: false })
+        setState(loadingState)
       },
     )
   }, [approvalEnabled, userId])

@@ -30,6 +30,14 @@ export function useEventMedia(eventId: string | undefined) {
   const [loading, setLoading] = useState(Boolean(eventId && user))
   const [error, setError] = useState<string | null>(null)
 
+  const [watching, setWatching] = useState({ eventId, uid: user?.uid })
+  if (watching.eventId !== eventId || watching.uid !== user?.uid) {
+    setWatching({ eventId, uid: user?.uid })
+    setItems([])
+    setLoading(Boolean(eventId && user))
+    setError(null)
+  }
+
   const applyServerList = useCallback((list: EventMedia[]) => {
     setItems(list)
     setError(null)
@@ -57,16 +65,10 @@ export function useEventMedia(eventId: string | undefined) {
   }, [])
 
   useEffect(() => {
-    if (!eventId || !user) {
-      setItems([])
-      setLoading(false)
-      return
-    }
+    if (!eventId || !user) return
 
     let cancelled = false
     let receivedSnapshot = false
-    setLoading(true)
-    setError(null)
 
     void listEventMediaFromServer(eventId)
       .then((list) => {

@@ -14,31 +14,38 @@ import { reportLoadError } from '../utils/loadError'
 export function useShares() {
   const { user } = useAuth()
   const [shares, setShares] = useState<ShareList>({ sent: [], received: [] })
-  const [loading, setLoading] = useState(true)
+  const [loading, setLoading] = useState(Boolean(user))
   const [error, setError] = useState<string | null>(null)
 
-  const refresh = useCallback(async () => {
-    if (!user) {
-      setShares({ sent: [], received: [] })
-      setLoading(false)
-      return
-    }
-
-    setLoading(true)
+  const [watching, setWatching] = useState(user?.uid)
+  if (watching !== user?.uid) {
+    setWatching(user?.uid)
+    setShares({ sent: [], received: [] })
+    setLoading(Boolean(user))
     setError(null)
-    try {
-      const next = await listShares()
-      setShares(next)
-    } catch (loadError) {
-      setError(reportLoadError(loadError, 'shares.loadError', 'useShares'))
-    } finally {
-      setLoading(false)
-    }
-  }, [user])
+  }
+
+  const load = useCallback(
+    () =>
+      listShares()
+        .then(setShares)
+        .catch((loadError) => {
+          setError(reportLoadError(loadError, 'shares.loadError', 'useShares'))
+        })
+        .finally(() => setLoading(false)),
+    [],
+  )
 
   useEffect(() => {
-    void refresh()
-  }, [refresh])
+    if (user) void load()
+  }, [user, load])
+
+  const refresh = useCallback(async () => {
+    if (!user) return
+    setLoading(true)
+    setError(null)
+    await load()
+  }, [user, load])
 
   const sendInvite = useCallback(
     async (granteeEmail: string, permissions: SharePermissions) => {

@@ -21,41 +21,53 @@ export function useSharedEvents(ownerId: string | null) {
     return true
   }, [])
 
-  const refresh = useCallback(async () => {
+  const load = useCallback((owner: string) => {
+    const hasCache = getSharedEventsCache(owner) !== undefined
+    return fetchSharedSnapshot(owner, ['events'])
+      .then((snapshot) => {
+        const entry = {
+          events: snapshot.events,
+          ownerDisplayName: snapshot.ownerDisplayName,
+          permissions: snapshot.permissions,
+        }
+        setSharedEventsCache(owner, entry)
+        setEvents(entry.events)
+        setOwnerDisplayName(entry.ownerDisplayName)
+        setPermissions(entry.permissions)
+      })
+      .catch((loadError) => {
+        setError(reportLoadError(loadError, 'shares.loadError', 'useSharedEvents'))
+        if (!hasCache) setEvents([])
+      })
+      .finally(() => setLoading(false))
+  }, [])
+
+  // Adjusted while rendering, not in the effect, so a cached owner shows at once.
+  // Starts at null because the initial state is the no-owner one.
+  const [watching, setWatching] = useState<string | null>(null)
+  if (watching !== ownerId) {
+    setWatching(ownerId)
     if (!ownerId) {
       setEvents([])
       setOwnerDisplayName('')
       setPermissions(null)
       setLoading(false)
-      return
+    } else {
+      if (!applyCache(ownerId)) setLoading(true)
+      setError(null)
     }
-
-    const hasCache = applyCache(ownerId)
-    if (!hasCache) setLoading(true)
-    setError(null)
-
-    try {
-      const snapshot = await fetchSharedSnapshot(ownerId, ['events'])
-      const entry = {
-        events: snapshot.events,
-        ownerDisplayName: snapshot.ownerDisplayName,
-        permissions: snapshot.permissions,
-      }
-      setSharedEventsCache(ownerId, entry)
-      setEvents(entry.events)
-      setOwnerDisplayName(entry.ownerDisplayName)
-      setPermissions(entry.permissions)
-    } catch (loadError) {
-      setError(reportLoadError(loadError, 'shares.loadError', 'useSharedEvents'))
-      if (!hasCache) setEvents([])
-    } finally {
-      setLoading(false)
-    }
-  }, [ownerId, applyCache])
+  }
 
   useEffect(() => {
-    void refresh()
-  }, [refresh])
+    if (ownerId) void load(ownerId)
+  }, [ownerId, load])
+
+  const refresh = useCallback(async () => {
+    if (!ownerId) return
+    if (!applyCache(ownerId)) setLoading(true)
+    setError(null)
+    await load(ownerId)
+  }, [ownerId, applyCache, load])
 
   return {
     events,

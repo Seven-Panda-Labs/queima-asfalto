@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { Trans, useTranslation } from 'react-i18next'
 import { TimeField } from '../../components/TimeField'
 import { useAuth } from '../../contexts/AuthContext'
@@ -21,9 +21,11 @@ export function NotificationPrefsSection() {
     getNotificationPermissionState(),
   )
 
-  useEffect(() => {
+  const [permissionReadFor, setPermissionReadFor] = useState(prefs.notificationsEnabled)
+  if (permissionReadFor !== prefs.notificationsEnabled) {
+    setPermissionReadFor(prefs.notificationsEnabled)
     setPermissionState(getNotificationPermissionState())
-  }, [prefs.notificationsEnabled])
+  }
 
   async function handleToggle(enabled: boolean) {
     if (enabled) {

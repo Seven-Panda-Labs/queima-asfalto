@@ -7,19 +7,20 @@ import { reportLoadError } from '../utils/loadError'
 export function useUserResultsProfile() {
   const { user } = useAuth()
   const [profile, setProfile] = useState<UserResultsProfile>({})
-  const [loading, setLoading] = useState(true)
+  const [loading, setLoading] = useState(Boolean(user))
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
-  useEffect(() => {
-    if (!user) {
-      setProfile({})
-      setLoading(false)
-      return
-    }
-
-    setLoading(true)
+  const [watching, setWatching] = useState(user?.uid)
+  if (watching !== user?.uid) {
+    setWatching(user?.uid)
+    setProfile({})
+    setLoading(Boolean(user))
     setError(null)
+  }
+
+  useEffect(() => {
+    if (!user) return
 
     void getUserResultsProfile(user.uid)
       .then(setProfile)

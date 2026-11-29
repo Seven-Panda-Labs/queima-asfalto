@@ -10,7 +10,7 @@ import { findParkrunEventsBySlugs, loadParkrunCatalog } from '../../services/par
 import type { ParkrunCatalog, ParkrunCatalogEvent } from '../../../shared/parkrun/catalog'
 import { useToast } from '../../contexts/ToastContext'
 import { useUserResultsProfile } from '../../hooks/useUserResultsProfile'
-import { hasResultsName } from '../../types/UserResultsProfile'
+import { hasResultsName, type UserResultsProfile } from '../../types/UserResultsProfile'
 
 export function ResultsProfileSection() {
   const { t } = useTranslation()
@@ -35,7 +35,9 @@ export function ResultsProfileSection() {
     }
   }, [])
 
-  useEffect(() => {
+  const [shownProfile, setShownProfile] = useState<UserResultsProfile | null>(null)
+  if (shownProfile !== profile) {
+    setShownProfile(profile)
     setFirstName(profile.resultFirstName ?? '')
     setLastName(profile.resultLastName ?? '')
     setNameAliases((profile.resultNameAliases ?? []).join('\n'))
@@ -43,7 +45,7 @@ export function ResultsProfileSection() {
     setFavoriteSlugs(profile.favoriteParkrunSlugs ?? [])
     setFavoritePickerSlug(null)
     setDirty(false)
-  }, [profile])
+  }
 
   if (loading) {
     return (

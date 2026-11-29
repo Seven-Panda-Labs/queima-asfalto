@@ -100,10 +100,11 @@ export function Planning() {
    * page forgetting the one thing the visit was about.
    */
   const [searchParams, setSearchParams] = useSearchParams()
-  const seasonYear = Number(searchParams.get('year')) || new Date().getFullYear()
+  const [today] = useState(() => new Date())
+  const seasonYear = Number(searchParams.get('year')) || today.getFullYear()
   const setSeasonYear = (year: number) => {
     const next = new URLSearchParams(searchParams)
-    if (year === new Date().getFullYear()) next.delete('year')
+    if (year === today.getFullYear()) next.delete('year')
     else next.set('year', String(year))
     setSearchParams(next, { replace: true })
   }
@@ -141,11 +142,11 @@ export function Planning() {
     )
   }, [items, races])
 
+  if ((isSharedView || markedCatalogIds.length === 0) && markedEntries.length > 0) {
+    setMarkedEntries([])
+  }
   useEffect(() => {
-    if (isSharedView || markedCatalogIds.length === 0) {
-      setMarkedEntries([])
-      return
-    }
+    if (isSharedView || markedCatalogIds.length === 0) return
     void loadCatalogRaces(markedCatalogIds).then(setMarkedEntries)
   }, [isSharedView, markedCatalogIds])
 
@@ -209,7 +210,6 @@ export function Planning() {
    * your own list: the calendar read here is yours, not the owner's.
    */
   const placed = useMemo(() => {
-    const today = new Date()
     const states = new Map<string, WishInCalendar>()
     if (isSharedView) return states
     for (const item of items) {
@@ -217,7 +217,7 @@ export function Planning() {
       if (state) states.set(item.id, state)
     }
     return states
-  }, [isSharedView, items, allEvents])
+  }, [isSharedView, items, allEvents, today])
 
   const openItems = useMemo(() => sortedItems.filter((item) => !placed.has(item.id)), [sortedItems, placed])
 

@@ -12,13 +12,16 @@ type AdminState = { loading: boolean; isAdmin: boolean }
  * gate that matters is in `requireAdmin` inside the callables.
  */
 export function useIsAdmin(userId: string | undefined): AdminState {
-  const [state, setState] = useState<AdminState>({ loading: true, isAdmin: false })
+  const [state, setState] = useState<AdminState>({ loading: Boolean(userId), isAdmin: false })
+
+  const [watching, setWatching] = useState(userId)
+  if (watching !== userId) {
+    setWatching(userId)
+    setState({ loading: Boolean(userId), isAdmin: false })
+  }
 
   useEffect(() => {
-    if (!userId) {
-      setState({ loading: false, isAdmin: false })
-      return
-    }
+    if (!userId) return
 
     return onSnapshot(
       doc(db, 'users', userId),

@@ -10,6 +10,7 @@ import {
   splitChangelogVersions,
   type ChangelogVersion,
 } from '../../content/changelog'
+import type { AppLanguage } from '../../i18n/languages'
 import { normalizeAppLanguage } from '../../i18n/locale'
 
 const RECENT_VERSION_COUNT = 10
@@ -38,17 +39,17 @@ export function Changelog() {
   const { hash } = useLocation()
   const language = normalizeAppLanguage(i18n.language)
   const [versions, setVersions] = useState<ChangelogVersion[]>([])
-  const [loading, setLoading] = useState(true)
+  const [loadedLanguage, setLoadedLanguage] = useState<AppLanguage | null>(null)
+  const loading = loadedLanguage !== language
   const [showOlder, setShowOlder] = useState(false)
 
   useEffect(() => {
     let cancelled = false
-    setLoading(true)
 
     void getChangelogMarkdown(language).then((content) => {
       if (!cancelled) {
         setVersions(splitChangelogVersions(content))
-        setLoading(false)
+        setLoadedLanguage(language)
       }
     })
 

@@ -12,21 +12,16 @@ export function useEventTrack(eventId: string | undefined) {
 
   // Reset while rendering, not in the effect: for one render the new event
   // would otherwise read as loaded, with no track or the previous one's.
-  const [watching, setWatching] = useState(eventId)
-  if (watching !== eventId) {
-    setWatching(eventId)
+  const [watching, setWatching] = useState({ eventId, uid: user?.uid })
+  if (watching.eventId !== eventId || watching.uid !== user?.uid) {
+    setWatching({ eventId, uid: user?.uid })
     setTrack(null)
     setLoading(Boolean(eventId && user))
   }
 
   useEffect(() => {
-    if (!eventId || !user) {
-      setTrack(null)
-      setLoading(false)
-      return
-    }
+    if (!eventId || !user) return
 
-    setLoading(true)
     return onSnapshot(
       eventTrackDocRef(eventId),
       (snapshot) => {

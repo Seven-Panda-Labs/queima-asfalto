@@ -137,13 +137,19 @@ export function EventDetail() {
     mergeUploaded,
   } = useEventMedia(isSharedView ? undefined : id)
 
-  const [event, setEvent] = useState<Event | null>(null)
+  const [ownEvent, setOwnEvent] = useState<Event | null>(null)
+  const [ownLoading, setOwnLoading] = useState(true)
+  const [ownError, setOwnError] = useState<string | null>(null)
+  // A shared view reads from the owner's list, which is already loaded.
+  const event = isSharedView
+    ? (sharedEvents.events.find((item) => item.id === id) ?? null)
+    : ownEvent
+  const loading = isSharedView ? sharedEvents.loading : ownLoading
+  const error = isSharedView ? sharedEvents.error : ownError
   const shownEvents = useMemo(() => (event ? [event] : []), [event])
   const officialSiteUrl = useEventSites(shownEvents, races, { readRaces: !isSharedView }).get(
     event?.id ?? '',
   )
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState<string | null>(null)
   const [recovering, setRecovering] = useState(false)
   const [tryingAgain, setTryingAgain] = useState(false)
   const [selectedFiles, setSelectedFiles] = useState<File[]>([])
@@ -214,50 +220,26 @@ export function EventDetail() {
   const detailLinkState = eventLinkState(returnTo).state
 
   useEffect(() => {
-    if (!id) return
+    if (!id || sharedOwnerId) return
 
     let cancelled = false
 
-    if (sharedOwnerId) {
-      if (sharedEvents.loading) {
-        setLoading(true)
-        return
-      }
-
-      if (sharedEvents.error) {
-        setError(sharedEvents.error)
-        setEvent(null)
-        setLoading(false)
-        return
-      }
-
-      const found = sharedEvents.events.find((item) => item.id === id)
-      if (!cancelled) {
-        setEvent(found ?? null)
-        setError(found ? null : t('eventDetail.notFound'))
-        setLoading(false)
-      }
-      return () => {
-        cancelled = true
-      }
-    }
-
     async function load() {
-      setLoading(true)
-      setError(null)
+      setOwnLoading(true)
+      setOwnError(null)
       try {
         const loaded = await getEvent(id!)
         if (cancelled) return
         if (!loaded) {
-          setError(t('eventDetail.notFound'))
-          setEvent(null)
+          setOwnError(t('eventDetail.notFound'))
+          setOwnEvent(null)
           return
         }
-        setEvent(loaded)
+        setOwnEvent(loaded)
       } catch {
-        if (!cancelled) setError(t('eventDetail.loadError'))
+        if (!cancelled) setOwnError(t('eventDetail.loadError'))
       } finally {
-        if (!cancelled) setLoading(false)
+        if (!cancelled) setOwnLoading(false)
       }
     }
 
@@ -265,7 +247,7 @@ export function EventDetail() {
     return () => {
       cancelled = true
     }
-  }, [id, sharedOwnerId, sharedEvents.loading, sharedEvents.error, sharedEvents.events, t])
+  }, [id, sharedOwnerId, t])
 
   useEffect(() => {
     if (isSharedView) return
@@ -287,7 +269,7 @@ export function EventDetail() {
       await removeEvent(event.id)
       navigate('/planeamento')
     } catch {
-      setError(t('eventDetail.recoverError'))
+      setOwnError(t('eventDetail.recoverError'))
     } finally {
       setRecovering(false)
     }
@@ -340,7 +322,7 @@ export function EventDetail() {
       // calendar yet, which is exactly what that page is for.
       navigate(`/planeamento/inscricao/${event.raceId}/${year}`)
     } catch {
-      setError(t('outcome.tryAgainError'))
+      setOwnError(t('outcome.tryAgainError'))
     } finally {
       setTryingAgain(false)
     }
@@ -422,7 +404,7 @@ export function EventDetail() {
 
   function reloadEvent() {
     void getEvent(event!.id).then((loaded) => {
-      if (loaded) setEvent(loaded)
+      if (loaded) setOwnEvent(loaded)
     })
   }
 
@@ -437,7 +419,7 @@ export function EventDetail() {
   async function handleResultSaved() {
     setEditingResult(false)
     const saved = (await getEvent(event!.id)) ?? event!
-    setEvent(saved)
+    setOwnEvent(saved)
 
     // Reading a history that has not arrived yet would call this race a first
     // and a record on the strength of knowing nothing else.

@@ -29,7 +29,7 @@ export function ParkrunEventPicker({
   const { t, i18n } = useTranslation()
   const listboxId = useId()
   const containerRef = useRef<HTMLDivElement>(null)
-  const userIsTypingRef = useRef(false)
+  const [userIsTyping, setUserIsTyping] = useState(false)
   const [catalog, setCatalog] = useState<ParkrunCatalog | null>(null)
   const [query, setQuery] = useState('')
   const [open, setOpen] = useState(false)
@@ -59,23 +59,13 @@ export function ParkrunEventPicker({
   const showFavorites = !query.trim() && favorites.length > 0
   const visibleEvents = showFavorites ? favorites : searchResults
 
-  useEffect(() => {
-    if (!catalog) return
-
-    if (!value) {
-      if (!userIsTypingRef.current) {
-        setQuery('')
-      }
-      return
-    }
-
-    if (userIsTypingRef.current) return
-
-    const event = findParkrunEvent(catalog, value)
-    if (event) {
-      setQuery(event.longName)
-    }
-  }, [value, catalog])
+  // Undefined until the catalog loads, because only then can a value be named.
+  const [shownValue, setShownValue] = useState<string | null>()
+  if (catalog && shownValue !== value) {
+    setShownValue(value)
+    if (!userIsTyping && !value) setQuery('')
+    else if (!userIsTyping && selectedEvent) setQuery(selectedEvent.longName)
+  }
 
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
@@ -89,7 +79,7 @@ export function ParkrunEventPicker({
   }, [])
 
   function selectEvent(event: ParkrunCatalogEvent) {
-    userIsTypingRef.current = false
+    setUserIsTyping(false)
     setQuery(event.longName)
     onChange(event)
     setOpen(false)
@@ -97,7 +87,7 @@ export function ParkrunEventPicker({
   }
 
   function handleQueryChange(nextQuery: string) {
-    userIsTypingRef.current = true
+    setUserIsTyping(true)
     setQuery(nextQuery)
     setOpen(true)
     setActiveIndex(-1)

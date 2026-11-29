@@ -33,21 +33,22 @@ export function DisciplinesProvider({ children }: { children: ReactNode }) {
   const [enabledDisciplines, setEnabledDisciplines] = useState<EventType[]>(
     DEFAULT_ENABLED_DISCIPLINES,
   )
-  const [loading, setLoading] = useState(true)
+  const [loading, setLoading] = useState(Boolean(user))
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
+  const [watching, setWatching] = useState(user?.uid)
+  if (watching !== user?.uid) {
+    setWatching(user?.uid)
+    setEnabledDisciplines(DEFAULT_ENABLED_DISCIPLINES)
+    setLoading(Boolean(user))
+    setError(null)
+  }
+
   useEffect(() => {
-    if (!user) {
-      setEnabledDisciplines(DEFAULT_ENABLED_DISCIPLINES)
-      setLoading(false)
-      return
-    }
+    if (!user) return
 
     let cancelled = false
-    setLoading(true)
-    setError(null)
-
     void getEnabledDisciplines(user.uid)
       .then((disciplines) => {
         if (!cancelled) setEnabledDisciplines(disciplines)

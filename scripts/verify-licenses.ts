@@ -29,11 +29,11 @@ const PRODUCTION_ALLOW = [
   '0BSD',
   'MPL-2.0',
   'Hippocratic-2.1',
+  'BlueOak-1.0.0', // lru-cache 11, via firebase-admin 14
   'Custom: LICENSE', // react-leaflet-cluster (MIT on disk; package.json uses SEE LICENSE IN LICENSE)
 ].join(';')
 
 const DEVELOPMENT_EXTRA = [
-  'BlueOak-1.0.0',
   'MIT-0',
   'CC0-1.0',
   '(MIT OR CC0-1.0)',

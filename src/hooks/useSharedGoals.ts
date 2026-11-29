@@ -43,62 +43,68 @@ export function useSharedGoals(
     return true
   }, [])
 
-  const refresh = useCallback(async () => {
-    if (!ownerId) {
+  const load = useCallback((owner: string, sections: SharedDataSection[]) => {
+    const hasCache = getSharedGoalsCache(owner) !== undefined
+    return fetchSharedSnapshot(owner, sections)
+      .then((snapshot) => {
+        const entry = {
+          goals: snapshot.goals,
+          performanceGoals: snapshot.performanceGoals,
+          events: snapshot.events,
+          ownerDisplayName: snapshot.ownerDisplayName,
+          permissions: snapshot.permissions,
+        }
+        setSharedGoalsCache(owner, entry)
+        setGoals(entry.goals)
+        setPerformanceGoals(entry.performanceGoals)
+        setEvents(entry.events)
+        setOwnerDisplayName(entry.ownerDisplayName)
+        setPermissions(entry.permissions)
+      })
+      .catch((loadError) => {
+        setError(reportLoadError(loadError, 'shares.loadError', 'useSharedGoals'))
+        if (!hasCache) {
+          setGoals([])
+          setPerformanceGoals([])
+          setEvents([])
+        }
+      })
+      .finally(() => setLoading(false))
+  }, [])
+
+  const sections = useMemo(() => buildGoalsSections(sharePermissions), [sharePermissions])
+
+  // Adjusted while rendering, not in the effect, so a cached owner shows at once.
+  // Starts at no owner because the initial state is that one.
+  const [watching, setWatching] = useState<{
+    ownerId: string | null
+    sharePermissions: SharePermissions | null
+  }>({ ownerId: null, sharePermissions: null })
+  if (watching.ownerId !== ownerId || watching.sharePermissions !== sharePermissions) {
+    setWatching({ ownerId, sharePermissions })
+    if (!ownerId || sections.length === 0) {
       setGoals([])
       setPerformanceGoals([])
       setEvents([])
       setOwnerDisplayName('')
-      setPermissions(null)
+      setPermissions(ownerId ? sharePermissions : null)
       setLoading(false)
-      return
+    } else {
+      if (!applyCache(ownerId)) setLoading(true)
+      setError(null)
     }
-
-    const sections = buildGoalsSections(sharePermissions)
-    if (sections.length === 0) {
-      setGoals([])
-      setPerformanceGoals([])
-      setEvents([])
-      setOwnerDisplayName('')
-      setPermissions(sharePermissions)
-      setLoading(false)
-      return
-    }
-
-    const hasCache = applyCache(ownerId)
-    if (!hasCache) setLoading(true)
-    setError(null)
-
-    try {
-      const snapshot = await fetchSharedSnapshot(ownerId, sections)
-      const entry = {
-        goals: snapshot.goals,
-        performanceGoals: snapshot.performanceGoals,
-        events: snapshot.events,
-        ownerDisplayName: snapshot.ownerDisplayName,
-        permissions: snapshot.permissions,
-      }
-      setSharedGoalsCache(ownerId, entry)
-      setGoals(entry.goals)
-      setPerformanceGoals(entry.performanceGoals)
-      setEvents(entry.events)
-      setOwnerDisplayName(entry.ownerDisplayName)
-      setPermissions(entry.permissions)
-    } catch (loadError) {
-      setError(reportLoadError(loadError, 'shares.loadError', 'useSharedGoals'))
-      if (!hasCache) {
-        setGoals([])
-        setPerformanceGoals([])
-        setEvents([])
-      }
-    } finally {
-      setLoading(false)
-    }
-  }, [ownerId, sharePermissions, applyCache])
+  }
 
   useEffect(() => {
-    void refresh()
-  }, [refresh])
+    if (ownerId && sections.length > 0) void load(ownerId, sections)
+  }, [ownerId, sections, load])
+
+  const refresh = useCallback(async () => {
+    if (!ownerId || sections.length === 0) return
+    if (!applyCache(ownerId)) setLoading(true)
+    setError(null)
+    await load(ownerId, sections)
+  }, [ownerId, sections, applyCache, load])
 
   const filteredGoals = useMemo(() => {
     if (year === undefined) return goals
