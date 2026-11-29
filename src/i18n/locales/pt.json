@@ -1558,6 +1558,25 @@
     "basisStale": "Sem provas nos últimos 12 meses; a partir da marca mais recente: {{name}}, {{date}}.",
     "basisBuildUp": "A partir da tua prova de preparação: {{name}}, {{date}}."
   },
+  "weatherForecast": {
+    "title": "Previsão meteorológica",
+    "conditions": {
+      "clear": "Céu limpo",
+      "partlyCloudy": "Pouco nublado",
+      "cloudy": "Nublado",
+      "fog": "Nevoeiro",
+      "drizzle": "Chuvisco",
+      "rain": "Chuva",
+      "snow": "Neve",
+      "thunderstorm": "Trovoada"
+    },
+    "rain": "Probabilidade de chuva: {{percent}}%",
+    "wind": "Vento: {{speed}} km/h",
+    "wholeDay": "Mínima e máxima do dia.",
+    "atHour": "Às {{time}}, hora local da partida.",
+    "trend": "A mais de uma semana, é só uma tendência.",
+    "source": "Dados: Open-Meteo"
+  },
   "findRaces": {
     "greeting": "Descobrir",
     "title": "Encontrar provas",

@@ -4,6 +4,14 @@
 
 ---
 
+## [1.101.0] - 2026-11-29
+
+### Hinzugefügt
+
+- **Wettervorhersage:** in den zwei Wochen vor einem Rennen mit Ort zeigt die Eventseite das Wetter des Tages: Himmel, Temperatur, Regen und Wind. Bei einem parkrun für 9:00 Uhr.
+
+---
+
 ## [1.100.0] - 2026-11-26
 
 ### Geändert

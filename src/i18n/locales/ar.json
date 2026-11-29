@@ -1582,6 +1582,25 @@
     "basisStale": "لا سباقات في آخر 12 شهرا؛ انطلاقا من أحدث نتيجة: {{name}}، {{date}}.",
     "basisBuildUp": "انطلاقا من سباق التجهيز: {{name}}، {{date}}."
   },
+  "weatherForecast": {
+    "title": "توقعات الطقس",
+    "conditions": {
+      "clear": "سماء صافية",
+      "partlyCloudy": "غائم جزئيًا",
+      "cloudy": "غائم",
+      "fog": "ضباب",
+      "drizzle": "رذاذ",
+      "rain": "مطر",
+      "snow": "ثلج",
+      "thunderstorm": "عاصفة رعدية"
+    },
+    "rain": "احتمال المطر: {{percent}}%",
+    "wind": "الرياح: {{speed}} كم/س",
+    "wholeDay": "الحدّان الأدنى والأقصى لليوم.",
+    "atHour": "عند {{time}}، بالتوقيت المحلي للانطلاق.",
+    "trend": "قبل أكثر من أسبوع، هذا مجرد اتجاه عام.",
+    "source": "البيانات: Open-Meteo"
+  },
   "findRaces": {
     "greeting": "استكشاف",
     "title": "ابحث عن سباقات",

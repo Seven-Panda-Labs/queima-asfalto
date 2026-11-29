@@ -4,6 +4,14 @@
 
 ---
 
+## [1.101.0] - 2026-11-29
+
+### Added
+
+- **Weather forecast:** in the two weeks before a race with a location, the event page shows the day's forecast: sky, temperature, rain and wind. For a parkrun, at 9:00.
+
+---
+
 ## [1.100.0] - 2026-11-26
 
 ### Changed

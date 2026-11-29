@@ -1558,6 +1558,25 @@
     "basisStale": "Sin carreras en los últimos 12 meses; a partir de la marca más reciente: {{name}}, {{date}}.",
     "basisBuildUp": "A partir de tu carrera de preparación: {{name}}, {{date}}."
   },
+  "weatherForecast": {
+    "title": "Previsión meteorológica",
+    "conditions": {
+      "clear": "Despejado",
+      "partlyCloudy": "Poco nuboso",
+      "cloudy": "Nublado",
+      "fog": "Niebla",
+      "drizzle": "Llovizna",
+      "rain": "Lluvia",
+      "snow": "Nieve",
+      "thunderstorm": "Tormenta"
+    },
+    "rain": "Probabilidad de lluvia: {{percent}}%",
+    "wind": "Viento: {{speed}} km/h",
+    "wholeDay": "Mínima y máxima del día.",
+    "atHour": "A las {{time}}, hora local de salida.",
+    "trend": "A más de una semana, es solo una tendencia.",
+    "source": "Datos: Open-Meteo"
+  },
   "findRaces": {
     "greeting": "Descubrir",
     "title": "Encontrar carreras",

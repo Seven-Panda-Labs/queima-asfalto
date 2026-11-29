@@ -1558,6 +1558,25 @@
     "basisStale": "Nessuna gara negli ultimi 12 mesi; dal tuo risultato più recente: {{name}}, {{date}}.",
     "basisBuildUp": "Dalla tua gara di avvicinamento: {{name}}, {{date}}."
   },
+  "weatherForecast": {
+    "title": "Previsioni meteo",
+    "conditions": {
+      "clear": "Sereno",
+      "partlyCloudy": "Poco nuvoloso",
+      "cloudy": "Nuvoloso",
+      "fog": "Nebbia",
+      "drizzle": "Pioviggine",
+      "rain": "Pioggia",
+      "snow": "Neve",
+      "thunderstorm": "Temporale"
+    },
+    "rain": "Probabilità di pioggia: {{percent}}%",
+    "wind": "Vento: {{speed}} km/h",
+    "wholeDay": "Minima e massima del giorno.",
+    "atHour": "Alle {{time}}, ora locale della partenza.",
+    "trend": "A più di una settimana, è solo una tendenza.",
+    "source": "Dati: Open-Meteo"
+  },
   "findRaces": {
     "greeting": "Scopri",
     "title": "Trova gare",

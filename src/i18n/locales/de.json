@@ -1558,6 +1558,25 @@
     "basisStale": "Keine Rennen in den letzten 12 Monaten; aus deiner neuesten Marke: {{name}}, {{date}}.",
     "basisBuildUp": "Aus deinem Vorbereitungsrennen: {{name}}, {{date}}."
   },
+  "weatherForecast": {
+    "title": "Wettervorhersage",
+    "conditions": {
+      "clear": "Klar",
+      "partlyCloudy": "Leicht bewölkt",
+      "cloudy": "Bewölkt",
+      "fog": "Nebel",
+      "drizzle": "Nieselregen",
+      "rain": "Regen",
+      "snow": "Schnee",
+      "thunderstorm": "Gewitter"
+    },
+    "rain": "Regenwahrscheinlichkeit: {{percent}}%",
+    "wind": "Wind: {{speed}} km/h",
+    "wholeDay": "Tiefst- und Höchstwert des Tages.",
+    "atHour": "Um {{time}} Uhr Ortszeit, zum Start.",
+    "trend": "Mehr als eine Woche voraus ist das nur ein Trend.",
+    "source": "Daten: Open-Meteo"
+  },
   "findRaces": {
     "greeting": "Entdecken",
     "title": "Rennen finden",
