@@ -1,17 +1,12 @@
-import { parkrunSlugFromResultsUrl } from '../../shared/officialResults/parkrunEvent'
+import {
+  isKnownParkrun,
+  parkrunSlugFromResultsUrl,
+} from '../../shared/officialResults/parkrunEvent'
 import type { Event } from '../types/Event'
 import { webUrl } from './officialSite'
 
-/**
- * Whether the event is linked to a known parkrun. A race merely named like one,
- * with nothing linking it, does not count.
- *
- * A parkrun has no lottery, no entry window and no fee, and it is not in the
- * race catalog: see "the two models diverge" in docs/race-catalog.md.
- */
-export function isKnownParkrun(event: Pick<Event, 'parkrunEventSlug' | 'resultsPlatform'>): boolean {
-  return Boolean(event.parkrunEventSlug) || event.resultsPlatform === 'parkrun'
-}
+// In `shared/` so the weather backfill script can tell a parkrun too.
+export { isKnownParkrun }
 
 type ParkrunSiteFields = Pick<
   Event,

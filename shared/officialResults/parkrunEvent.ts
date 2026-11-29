@@ -5,6 +5,20 @@ export const PARKRUN_EVENT_BASE_URLS = [
   'https://www.parkrun.org.uk',
 ] as const
 
+/**
+ * Whether the event is linked to a known parkrun. A race merely named like one,
+ * with nothing linking it, does not count.
+ *
+ * A parkrun has no lottery, no entry window and no fee, and it is not in the
+ * race catalog: see "the two models diverge" in docs/race-catalog.md.
+ */
+export function isKnownParkrun(event: {
+  parkrunEventSlug?: string
+  resultsPlatform?: string
+}): boolean {
+  return Boolean(event.parkrunEventSlug) || event.resultsPlatform === 'parkrun'
+}
+
 export function parkrunEventSlug(eventName: string): string | null {
   const withoutParkrun = eventName.trim().replace(/park\s*run/gi, '').trim()
   if (!withoutParkrun) return null

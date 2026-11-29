@@ -30,7 +30,7 @@ Consoante as funcionalidades activadas, a instância pode tratar:
 | **Preferências locais** | Tema, idioma, modos de vista | `localStorage` do browser (prefixo por utilizador) |
 | **Analytics** (se activado) | Visualizações de página, metadados do browser | Google Analytics via Firebase (`measurementId`) |
 | **Geocodificação** (se activada) | Texto de pesquisa de local, coordenadas | Pedidos do browser à API Geoapify |
-| **Previsão meteorológica** | Coordenadas e dia de uma prova nos próximos 16 dias | Pedidos do browser à API Open-Meteo |
+| **Meteorologia** | Coordenadas e dia de uma prova | Pedidos do browser à API Open-Meteo |
 | **Importação de resultados** | Nome/Parkrunner ID, URL pública do evento | Cloud Function `lookupOfficialResults` → pedidos HTTP a **sites de timing de terceiros** |
 
 Não recolhemos intencionalmente dados de menores de 16 anos. Se tiveres conhecimento de que um menor forneceu dados, contacta-nos.
@@ -53,7 +53,7 @@ Não recolhemos intencionalmente dados de menores de 16 anos. Se tiveres conheci
 |---------|------------|---------------|-------|
 | Auth, base de dados, ficheiros, funções, push | Google Firebase / Google Cloud | Conforme secção 3 | Região configurada: **{{FIREBASE_REGION}}**. [Privacidade Google](https://policies.google.com/privacy) |
 | Autocomplete / mapa | Geoapify ({{USES_GEOAPIFY}}) | Queries de localização | [Privacidade Geoapify](https://www.geoapify.com/privacy-policy) |
-| Previsão meteorológica | Open-Meteo | Coordenadas e dia da prova | Sem conta nem chave; o pedido leva o IP do browser. [Termos e privacidade Open-Meteo](https://open-meteo.com/en/terms) |
+| Meteorologia | Open-Meteo | Coordenadas e dia da prova | Sem conta nem chave; o pedido leva o IP do browser. [Termos e privacidade Open-Meteo](https://open-meteo.com/en/terms) |
 | Login | Google (OAuth) | Email, nome, foto de perfil Google | Política Google |
 | Sites de timing | Vários (públicos) | Nome ou ID em páginas de resultados públicas | Scraping apenas de URLs **públicas**; sujeito aos ToS de cada site |
 
@@ -131,7 +131,7 @@ Depending on enabled features, the instance may process:
 | **Local preferences** | Theme, language, view modes | Browser `localStorage` (per-user prefix) |
 | **Analytics** (if enabled) | Page views, browser metadata | Google Analytics via Firebase (`measurementId`) |
 | **Geocoding** (if enabled) | Location search text, coordinates | Browser requests to Geoapify API |
-| **Weather forecast** | Coordinates and day of a race in the next 16 days | Browser requests to the Open-Meteo API |
+| **Weather** | Coordinates and day of a race | Browser requests to the Open-Meteo API |
 | **Results import** | Name/Parkrunner ID, public event URL | Cloud Function `lookupOfficialResults` → HTTP requests to **third-party timing websites** |
 
 We do not knowingly collect data from children under 16. Contact us if you believe a child has provided data.
@@ -154,7 +154,7 @@ We do not knowingly collect data from children under 16. Contact us if you belie
 |---------|----------|--------------|-------|
 | Auth, database, files, functions, push | Google Firebase / Google Cloud | Per section 3 | Configured region: **{{FIREBASE_REGION}}**. [Google Privacy](https://policies.google.com/privacy) |
 | Autocomplete / map | Geoapify ({{USES_GEOAPIFY}}) | Location queries | [Geoapify Privacy](https://www.geoapify.com/privacy-policy) |
-| Weather forecast | Open-Meteo | Race coordinates and day | No account or key; the request carries the browser's IP. [Open-Meteo terms and privacy](https://open-meteo.com/en/terms) |
+| Weather | Open-Meteo | Race coordinates and day | No account or key; the request carries the browser's IP. [Open-Meteo terms and privacy](https://open-meteo.com/en/terms) |
 | Sign-in | Google (OAuth) | Email, name, Google profile photo | Google policy |
 | Timing sites | Various (public) | Name or ID on public results pages | Scraping of **public** URLs only; subject to each site’s ToS |
 
@@ -232,7 +232,7 @@ Según las funcionalidades activadas, la instancia puede tratar:
 | **Preferencias locales** | Tema, idioma, modos de vista | `localStorage` del navegador (prefijo por usuario) |
 | **Analytics** (si está activado) | Vistas de página, metadatos del navegador | Google Analytics vía Firebase (`measurementId`) |
 | **Geocodificación** (si está activada) | Texto de búsqueda de ubicación, coordenadas | Peticiones del navegador a la API Geoapify |
-| **Previsión meteorológica** | Coordenadas y día de una carrera en los próximos 16 días | Peticiones del navegador a la API Open-Meteo |
+| **Meteorología** | Coordenadas y día de una carrera | Peticiones del navegador a la API Open-Meteo |
 | **Importación de resultados** | Nombre/Parkrunner ID, URL pública del evento | Cloud Function `lookupOfficialResults` → peticiones HTTP a **sitios de cronometraje de terceros** |
 
 No recopilamos intencionadamente datos de menores de 16 años. Si crees que un menor ha facilitado datos, contáctanos.
@@ -255,7 +255,7 @@ No recopilamos intencionadamente datos de menores de 16 años. Si crees que un m
 |----------|-----------|---------------|-------|
 | Auth, base de datos, archivos, funciones, push | Google Firebase / Google Cloud | Según la sección 3 | Región configurada: **{{FIREBASE_REGION}}**. [Privacidad de Google](https://policies.google.com/privacy) |
 | Autocompletado / mapa | Geoapify ({{USES_GEOAPIFY}}) | Consultas de ubicación | [Privacidad de Geoapify](https://www.geoapify.com/privacy-policy) |
-| Previsión meteorológica | Open-Meteo | Coordenadas y día de la carrera | Sin cuenta ni clave; la petición lleva la IP del navegador. [Términos y privacidad de Open-Meteo](https://open-meteo.com/en/terms) |
+| Meteorología | Open-Meteo | Coordenadas y día de la carrera | Sin cuenta ni clave; la petición lleva la IP del navegador. [Términos y privacidad de Open-Meteo](https://open-meteo.com/en/terms) |
 | Inicio de sesión | Google (OAuth) | Email, nombre, foto de perfil de Google | Política de Google |
 | Sitios de cronometraje | Varios (públicos) | Nombre o ID en páginas de resultados públicas | Scraping solo de URLs **públicas**; sujeto a los ToS de cada sitio |
 
@@ -333,7 +333,7 @@ Je nach aktivierten Funktionen kann die Instanz Folgendes verarbeiten:
 | **Lokale Einstellungen** | Theme, Sprache, Ansichtsmodi | Browser-`localStorage` (präfix pro Nutzer) |
 | **Analytics** (falls aktiviert) | Seitenaufrufe, Browser-Metadaten | Google Analytics über Firebase (`measurementId`) |
 | **Geokodierung** (falls aktiviert) | Ortssuchtext, Koordinaten | Browser-Anfragen an die Geoapify-API |
-| **Wettervorhersage** | Koordinaten und Tag eines Rennens in den nächsten 16 Tagen | Browser-Anfragen an die Open-Meteo-API |
+| **Wetter** | Koordinaten und Tag eines Rennens | Browser-Anfragen an die Open-Meteo-API |
 | **Ergebnisimport** | Name/Parkrunner ID, öffentliche Event-URL | Cloud Function `lookupOfficialResults` → HTTP-Anfragen an **Timing-Websites Dritter** |
 
 Wir erfassen wissentlich keine Daten von Kindern unter 16 Jahren. Kontaktiere uns, wenn du glaubst, dass ein Kind Daten bereitgestellt hat.
@@ -356,7 +356,7 @@ Wir erfassen wissentlich keine Daten von Kindern unter 16 Jahren. Kontaktiere un
 |--------|----------|----------------|----------|
 | Auth, Datenbank, Dateien, Funktionen, Push | Google Firebase / Google Cloud | Gemäß Abschnitt 3 | Konfigurierte Region: **{{FIREBASE_REGION}}**. [Google-Datenschutz](https://policies.google.com/privacy) |
 | Autovervollständigung / Karte | Geoapify ({{USES_GEOAPIFY}}) | Standortabfragen | [Geoapify-Datenschutz](https://www.geoapify.com/privacy-policy) |
-| Wettervorhersage | Open-Meteo | Koordinaten und Tag des Rennens | Ohne Konto oder Schlüssel; die Anfrage enthält die IP des Browsers. [Open-Meteo-Nutzungsbedingungen und Datenschutz](https://open-meteo.com/en/terms) |
+| Wetter | Open-Meteo | Koordinaten und Tag des Rennens | Ohne Konto oder Schlüssel; die Anfrage enthält die IP des Browsers. [Open-Meteo-Nutzungsbedingungen und Datenschutz](https://open-meteo.com/en/terms) |
 | Anmeldung | Google (OAuth) | E-Mail, Name, Google-Profilfoto | Google-Richtlinie |
 | Timing-Websites | Verschiedene (öffentlich) | Name oder ID auf öffentlichen Ergebnisseiten | Scraping nur **öffentlicher** URLs; unterliegt den ToS jeder Website |
 
@@ -434,7 +434,7 @@ Selon les fonctionnalités activées, l'instance peut traiter :
 | **Préférences locales** | Thème, langue, modes d'affichage | `localStorage` du navigateur (préfixe par utilisateur) |
 | **Analytique** (si activée) | Pages vues, métadonnées du navigateur | Google Analytics via Firebase (`measurementId`) |
 | **Géocodage** (si activé) | Texte de recherche de lieu, coordonnées | Requêtes du navigateur vers l'API Geoapify |
-| **Prévisions météo** | Coordonnées et jour d'une course dans les 16 prochains jours | Requêtes du navigateur vers l'API Open-Meteo |
+| **Météo** | Coordonnées et jour d'une course | Requêtes du navigateur vers l'API Open-Meteo |
 | **Importation des résultats** | Nom/identifiant Parkrunner, URL publique de l'événement | Cloud Function `lookupOfficialResults` → requêtes HTTP vers des **sites de chronométrage tiers** |
 
 Nous ne collectons pas sciemment de données auprès d'enfants de moins de 16 ans. Contacte-nous si tu penses qu'un enfant a fourni des données.
@@ -457,7 +457,7 @@ Nous ne collectons pas sciemment de données auprès d'enfants de moins de 16 an
 |---------|-------------|---------------------|-----------|
 | Auth, base de données, fichiers, fonctions, push | Google Firebase / Google Cloud | Selon la section 3 | Région configurée : **{{FIREBASE_REGION}}**. [Confidentialité Google](https://policies.google.com/privacy) |
 | Autocomplétion / carte | Geoapify ({{USES_GEOAPIFY}}) | Requêtes de lieux | [Confidentialité Geoapify](https://www.geoapify.com/privacy-policy) |
-| Prévisions météo | Open-Meteo | Coordonnées et jour de la course | Sans compte ni clé ; la requête transmet l'IP du navigateur. [Conditions et confidentialité Open-Meteo](https://open-meteo.com/en/terms) |
+| Météo | Open-Meteo | Coordonnées et jour de la course | Sans compte ni clé ; la requête transmet l'IP du navigateur. [Conditions et confidentialité Open-Meteo](https://open-meteo.com/en/terms) |
 | Connexion | Google (OAuth) | E-mail, nom, photo de profil Google | Politique de Google |
 | Sites de chronométrage | Divers (publics) | Nom ou identifiant sur des pages de résultats publiques | Extraction d'URL **publiques** uniquement ; soumise aux CGU de chaque site |
 
@@ -534,7 +534,7 @@ A seconda delle funzionalità attivate, l'istanza può trattare:
 | **Preferenze locali** | Tema, lingua, modalità di visualizzazione | `localStorage` del browser (prefisso per utente) |
 | **Analytics** (se attivato) | Visualizzazioni di pagina, metadati del browser | Google Analytics tramite Firebase (`measurementId`) |
 | **Geocodifica** (se attivata) | Testo di ricerca dei luoghi, coordinate | Richieste del browser all'API Geoapify |
-| **Previsioni meteo** | Coordinate e giorno di una gara nei prossimi 16 giorni | Richieste del browser all'API Open-Meteo |
+| **Meteo** | Coordinate e giorno di una gara | Richieste del browser all'API Open-Meteo |
 | **Importazione dei risultati** | Nome/ID parkrunner, URL pubblico dell'evento | Cloud Function `lookupOfficialResults` → richieste HTTP a **siti di cronometraggio di terzi** |
 
 Non raccogliamo consapevolmente dati di minori di 16 anni. Contattaci se ritieni che un minore ci abbia fornito dati.
@@ -557,7 +557,7 @@ Non raccogliamo consapevolmente dati di minori di 16 anni. Contattaci se ritieni
 |----------|-----------|-------------|------|
 | Autenticazione, database, file, funzioni, push | Google Firebase / Google Cloud | Come da sezione 3 | Regione configurata: **{{FIREBASE_REGION}}**. [Privacy di Google](https://policies.google.com/privacy) |
 | Completamento automatico / mappa | Geoapify ({{USES_GEOAPIFY}}) | Ricerche di luoghi | [Privacy di Geoapify](https://www.geoapify.com/privacy-policy) |
-| Previsioni meteo | Open-Meteo | Coordinate e giorno della gara | Senza account né chiave; la richiesta porta l'IP del browser. [Termini e privacy di Open-Meteo](https://open-meteo.com/en/terms) |
+| Meteo | Open-Meteo | Coordinate e giorno della gara | Senza account né chiave; la richiesta porta l'IP del browser. [Termini e privacy di Open-Meteo](https://open-meteo.com/en/terms) |
 | Accesso | Google (OAuth) | Email, nome, foto del profilo Google | Informativa di Google |
 | Siti di cronometraggio | Vari (pubblici) | Nome o ID nelle pagine pubbliche dei risultati | Scraping solo di URL **pubblici**; soggetto ai termini di servizio di ciascun sito |
 
@@ -634,7 +634,7 @@ Istanza: {{HOSTING_URL}}
 | **التفضيلات المحلية** | السمة، اللغة، أوضاع العرض | `localStorage` في المتصفح (ببادئة لكل مستخدم) |
 | **التحليلات** (إذا كانت مفعّلة) | مشاهدات الصفحات، بيانات وصفية للمتصفح | Google Analytics عبر Firebase (`measurementId`) |
 | **الترميز الجغرافي** (إذا كان مفعّلًا) | نص البحث عن المواقع، الإحداثيات | طلبات من المتصفح إلى واجهة Geoapify API |
-| **توقعات الطقس** | إحداثيات سباق ويومه خلال الأيام الـ16 القادمة | طلبات من المتصفح إلى واجهة Open-Meteo API |
+| **الطقس** | إحداثيات سباق ويومه | طلبات من المتصفح إلى واجهة Open-Meteo API |
 | **استيراد النتائج** | الاسم/معرّف Parkrunner، رابط الفعالية العام | دالة السحابة `lookupOfficialResults` ← طلبات HTTP إلى **مواقع توقيت تابعة لجهات خارجية** |
 
 لا نجمع عن قصد بيانات من الأطفال دون 16 عامًا. تواصل معنا إذا كنت تعتقد أن طفلًا قدّم بيانات.
@@ -657,7 +657,7 @@ Istanza: {{HOSTING_URL}}
 |---------|----------|--------------|-------|
 | المصادقة، قاعدة البيانات، الملفات، الدوال، الإشعارات | Google Firebase / Google Cloud | بحسب القسم 3 | المنطقة المضبوطة: **{{FIREBASE_REGION}}**. [خصوصية Google](https://policies.google.com/privacy) |
 | الإكمال التلقائي / الخريطة | Geoapify ({{USES_GEOAPIFY}}) | استعلامات المواقع | [خصوصية Geoapify](https://www.geoapify.com/privacy-policy) |
-| توقعات الطقس | Open-Meteo | إحداثيات السباق ويومه | دون حساب أو مفتاح؛ يحمل الطلب عنوان IP الخاص بالمتصفح. [شروط Open-Meteo وخصوصيتها](https://open-meteo.com/en/terms) |
+| الطقس | Open-Meteo | إحداثيات السباق ويومه | دون حساب أو مفتاح؛ يحمل الطلب عنوان IP الخاص بالمتصفح. [شروط Open-Meteo وخصوصيتها](https://open-meteo.com/en/terms) |
 | تسجيل الدخول | Google (OAuth) | البريد الإلكتروني، الاسم، صورة ملف Google الشخصي | سياسة Google |
 | مواقع التوقيت | متنوعة (عامة) | الاسم أو المعرّف في صفحات النتائج العامة | استخلاص من روابط **عامة** فقط؛ يخضع لشروط خدمة كل موقع |
 

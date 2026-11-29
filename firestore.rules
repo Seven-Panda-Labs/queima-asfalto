@@ -124,6 +124,10 @@ service cloud.firestore {
       return !('raceId' in data) || data.raceId == null || data.raceId is string;
     }
 
+    function validOptionalWeather(data) {
+      return !('weather' in data) || data.weather == null || data.weather is map;
+    }
+
     function validEventWrite(data) {
       return data.keys().hasAll(['userId', 'name', 'date', 'realDistance', 'eventType', 'location', 'status'])
         && isOwner(data.userId)
@@ -138,7 +142,8 @@ service cloud.firestore {
         && validOptionalGeocodeFields(data)
         && validOptionalResultsFields(data)
         && validOptionalOutcomeReason(data)
-        && validOptionalRaceId(data);
+        && validOptionalRaceId(data)
+        && validOptionalWeather(data);
     }
 
     function validEventUpdate() {
@@ -162,7 +167,8 @@ service cloud.firestore {
         && (!('resultsVerified' in data) || data.resultsVerified == null || data.resultsVerified is bool)
         && (!('trackPacingDriftSeconds' in data) || data.trackPacingDriftSeconds == null || data.trackPacingDriftSeconds is number)
         && validOptionalOutcomeReason(data)
-        && validOptionalRaceId(data);
+        && validOptionalRaceId(data)
+        && validOptionalWeather(data);
     }
 
     function validGoalWrite(data) {

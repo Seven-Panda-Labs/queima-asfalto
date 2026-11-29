@@ -22,6 +22,7 @@ import type { Event, EventCreate, EventFilters } from '../types/Event'
 import { normalizeEventStatus, normalizeEventType } from '../domain/eventCodes'
 import { isOutcomeReason, type OutcomeReason } from '../domain/outcomeReasons'
 import { RESULTS_PLATFORMS, type ResultsPlatform } from '../../shared/officialResults'
+import type { RaceWeather } from '../../shared/weather/raceWeather'
 import { calculatePace } from '../utils/pace'
 import { normalizeTime } from '../utils/time'
 
@@ -74,6 +75,7 @@ function docToEvent(id: string, data: Record<string, unknown>): Event {
       typeof data.parkrunCountryUrl === 'string' ? data.parkrunCountryUrl : undefined,
     trackPacingDriftSeconds:
       typeof data.trackPacingDriftSeconds === 'number' ? data.trackPacingDriftSeconds : undefined,
+    weather: (data.weather as RaceWeather | null) ?? undefined,
     raceId: (data.raceId as string | null) ?? undefined,
     createdAt: timestampToDate(data.createdAt as Timestamp | undefined),
     updatedAt: timestampToDate(data.updatedAt as Timestamp | undefined),

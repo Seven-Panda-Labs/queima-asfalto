@@ -9,6 +9,7 @@
 ### Aggiunto
 
 - **Previsioni meteo:** nelle due settimane prima di una gara con luogo, la pagina dell'evento mostra il tempo previsto per il giorno: cielo, temperatura, pioggia e vento. Per un parkrun, alle 9:00.
+- **Condizioni in gara:** la pagina di una gara già corsa, con luogo, mostra il tempo di quel giorno: cielo, temperatura, pioggia, vento e punto di rugiada. Anche per le gare passate. Per un parkrun, alle 9:00.
 
 ---
 

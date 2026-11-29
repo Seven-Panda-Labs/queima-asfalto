@@ -20,6 +20,7 @@
     "seed:demo-user": "tsx scripts/seed-demo-user.ts",
     "seed:race-catalog": "tsx scripts/seed-race-catalog.ts",
     "backfill:track-pacing": "tsx scripts/backfill-track-pacing.ts",
+    "backfill:event-weather": "tsx scripts/backfill-event-weather.ts",
     "backfill:races": "tsx scripts/backfill-races.ts",
     "backfill:catalog-dates": "tsx scripts/backfill-catalog-dates.ts",
     "backfill:catalog-duplicates": "tsx scripts/backfill-catalog-duplicates.ts",

@@ -3,6 +3,11 @@ import { isKnownParkrun } from '../domain/parkrunEvent'
 import { toDateInputValue } from '../utils/date'
 import { daysUntilEvent } from '../utils/nextEvent'
 import { eventHasCoordinates } from './eventGeocoding'
+import {
+  PARKRUN_START,
+  weatherCondition,
+  type WeatherCondition,
+} from '../../shared/weather/raceWeather'
 
 /**
  * Called from the browser, not a Cloud Function: Open-Meteo limits by IP, and
@@ -12,19 +17,6 @@ const FORECAST_URL = 'https://api.open-meteo.com/v1/forecast'
 
 /** Open-Meteo forecasts today and the fifteen days after it, and refuses later dates. */
 const FORECAST_HORIZON_DAYS = 15
-
-/** Every parkrun is read at this local time; other races carry no start time. */
-const PARKRUN_START = '09:00'
-
-export type WeatherCondition =
-  | 'clear'
-  | 'partlyCloudy'
-  | 'cloudy'
-  | 'fog'
-  | 'drizzle'
-  | 'rain'
-  | 'snow'
-  | 'thunderstorm'
 
 export type WeatherForecast = {
   /** Local time the numbers are for, or absent for the whole day. */
@@ -37,19 +29,6 @@ export type WeatherForecast = {
   precipitationProbability: number | null
   /** km/h, the strongest over the hours read. */
   windSpeed: number
-}
-
-/** WMO weather interpretation codes, folded into what a runner would plan for. */
-export function weatherCondition(code: number): WeatherCondition {
-  if (code === 0) return 'clear'
-  if (code <= 2) return 'partlyCloudy'
-  if (code === 3) return 'cloudy'
-  if (code === 45 || code === 48) return 'fog'
-  if (code >= 51 && code <= 57) return 'drizzle'
-  if ((code >= 61 && code <= 67) || (code >= 80 && code <= 82)) return 'rain'
-  if ((code >= 71 && code <= 77) || code === 85 || code === 86) return 'snow'
-  if (code >= 95) return 'thunderstorm'
-  return 'cloudy'
 }
 
 export function forecastAvailable(

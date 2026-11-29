@@ -7,6 +7,7 @@ export { EVENT_STATUSES, EVENT_TYPES } from '../domain/eventCodes'
 import type { EventStatus, EventType } from '../domain/eventCodes'
 import type { ResultsPlatform } from '../../shared/officialResults'
 import type { OutcomeReason } from '../domain/outcomeReasons'
+import type { RaceWeather } from '../../shared/weather/raceWeather'
 
 export type Event = {
   id: string
@@ -45,6 +46,8 @@ export type Event = {
    * subcollection per event would grow with every race ever run.
    */
   trackPacingDriftSeconds?: number
+  /** On the event for the same reason as the drift: the analysis page reads events in one query. */
+  weather?: RaceWeather
   /** The race this is a running of. Absent on events older than the collection. */
   raceId?: string
   createdAt: Date
