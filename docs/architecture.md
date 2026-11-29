@@ -19,6 +19,7 @@ flowchart TB
   subgraph External
     GEO["Geoapify"]
     OSM["OpenStreetMap tiles"]
+    METEO["Open-Meteo"]
     TIMING["Timing sites"]
     RESEND["Resend (email)"]
   end
@@ -29,6 +30,7 @@ flowchart TB
   PWA -->|callables| CF
   PWA --> GEO
   PWA --> OSM
+  PWA --> METEO
   CF -->|Admin SDK| FS
   CF --> TIMING
   CF --> GEO
@@ -107,6 +109,7 @@ Exported from [`functions/src/index.ts`](../functions/src/index.ts); limits and 
 |---------|-------|-----|
 | Geoapify | Browser (`src/services/geoapify.ts`) and Functions (`functions/src/discovery/geocode.ts`) | Place autocomplete, geocoding catalog races |
 | OpenStreetMap tiles | Browser (`src/components/EventMap/`) | Map background |
+| Open-Meteo | Browser (`src/services/weatherForecast.ts`) | Race-day forecast on upcoming events. No key; free for non-commercial use |
 | Timing sites | Functions | Public results pages and APIs |
 | Resend | Functions (`functions/src/email/send.ts`) | Account approval email |
 | Google Analytics | Browser, optional (`src/services/analytics.ts`) | Usage stats |

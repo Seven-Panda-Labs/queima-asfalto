@@ -1558,6 +1558,25 @@
     "basisStale": "No races in the last 12 months; from your most recent mark: {{name}}, {{date}}.",
     "basisBuildUp": "From your build-up race: {{name}}, {{date}}."
   },
+  "weatherForecast": {
+    "title": "Weather forecast",
+    "conditions": {
+      "clear": "Clear sky",
+      "partlyCloudy": "Partly cloudy",
+      "cloudy": "Cloudy",
+      "fog": "Fog",
+      "drizzle": "Drizzle",
+      "rain": "Rain",
+      "snow": "Snow",
+      "thunderstorm": "Thunderstorm"
+    },
+    "rain": "Chance of rain: {{percent}}%",
+    "wind": "Wind: {{speed}} km/h",
+    "wholeDay": "The day's low and high.",
+    "atHour": "At {{time}}, local start time.",
+    "trend": "More than a week out, this is only a trend.",
+    "source": "Data: Open-Meteo"
+  },
   "findRaces": {
     "greeting": "Discover",
     "title": "Find races",

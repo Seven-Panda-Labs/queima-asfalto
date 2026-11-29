@@ -13,6 +13,7 @@ import { EventMediaUpload } from '../../components/EventMediaUpload/EventMediaUp
 import { EventTrackSection } from '../../components/EventTrack'
 import { CourseHistory } from '../../components/CourseHistory'
 import { RaceProjection } from '../../components/RaceProjection'
+import { WeatherForecast } from '../../components/WeatherForecast'
 import { OfficialResultsLookup } from '../../components/OfficialResultsLookup/OfficialResultsLookup'
 import { EventResultEditor } from '../../components/EventResultEditor'
 import { ExternalLinkIcon, PencilIcon } from '../../components/icons/actionIcons'
@@ -57,6 +58,7 @@ import { buildCourseComparison } from '../../utils/analytics/course'
 import { projectRaceTime, racesPreparing } from '../../utils/analytics/racePrediction'
 import { canRecoverEventToBucketList, eventToBucketListItem } from '../../utils/eventToBucketList'
 import { eventHasCoordinates } from '../../services/eventGeocoding'
+import { forecastAvailable } from '../../services/weatherForecast'
 import {
   hasEventsAccess,
   hasSharedResultsAccess,
@@ -626,6 +628,8 @@ export function EventDetail() {
             </div>
           </div>
         ) : null}
+
+        {forecastAvailable(event) ? <WeatherForecast key={event.id} event={event} /> : null}
 
         {!isSharedView && event.notes ? (
           <dl className="mt-6 rounded-xl border border-border bg-surface px-5">

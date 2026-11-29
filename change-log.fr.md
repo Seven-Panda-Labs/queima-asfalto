@@ -4,6 +4,14 @@
 
 ---
 
+## [1.101.0] - 2026-11-29
+
+### Ajouté
+
+- **Prévisions météo :** dans les deux semaines avant une course avec un lieu, la page de l'événement affiche le temps prévu pour le jour : ciel, température, pluie et vent. Pour un parkrun, à 9 h.
+
+---
+
 ## [1.100.0] - 2026-11-26
 
 ### Modifié

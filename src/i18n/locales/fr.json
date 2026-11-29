@@ -1558,6 +1558,25 @@
     "basisStale": "Aucune course sur les 12 derniers mois ; à partir de ta marque la plus récente : {{name}}, {{date}}.",
     "basisBuildUp": "À partir de ta course de préparation : {{name}}, {{date}}."
   },
+  "weatherForecast": {
+    "title": "Prévisions météo",
+    "conditions": {
+      "clear": "Ciel dégagé",
+      "partlyCloudy": "Peu nuageux",
+      "cloudy": "Nuageux",
+      "fog": "Brouillard",
+      "drizzle": "Bruine",
+      "rain": "Pluie",
+      "snow": "Neige",
+      "thunderstorm": "Orage"
+    },
+    "rain": "Risque de pluie : {{percent}}%",
+    "wind": "Vent : {{speed}} km/h",
+    "wholeDay": "Minimale et maximale du jour.",
+    "atHour": "À {{time}}, heure locale du départ.",
+    "trend": "À plus d'une semaine, ce n'est qu'une tendance.",
+    "source": "Données : Open-Meteo"
+  },
   "findRaces": {
     "greeting": "Découvrir",
     "title": "Trouver des courses",
