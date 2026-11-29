@@ -10,6 +10,11 @@
 
 - **Previsioni meteo:** nelle due settimane prima di una gara con luogo, la pagina dell'evento mostra il tempo previsto per il giorno: cielo, temperatura, pioggia e vento. Per un parkrun, alle 9:00.
 - **Condizioni in gara:** la pagina di una gara già corsa, con luogo, mostra il tempo di quel giorno: cielo, temperatura, pioggia, vento e punto di rugiada. Con il file di attività, nelle ore della gara e nel punto di partenza. Anche per le gare passate. Per un parkrun senza file, alle 9:00.
+- **Temperatura nell'analisi:** in Stagione per stagione, quanto sopra o sotto la tua forma del momento hai corso a ogni temperatura, a fasce di 5 °C, con il gelo a parte.
+
+### Modificato
+
+- **Stagionalità:** ogni mese mostra quanto sopra o sotto la tua forma del momento hai corso, non l'indice medio. Un anno buono non fa più sembrare migliori i mesi in cui è caduto.
 
 ---
 

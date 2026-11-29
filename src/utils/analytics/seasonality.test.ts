@@ -4,12 +4,16 @@ import { makeEvent } from './testFixtures'
 import { computeSeasonality } from './seasonality'
 
 describe('computeSeasonality', () => {
+  // A fast year and a slow one, each with a July race about 3% off its spring.
   const results = toAnalysableResults([
-    // Two slow races in July, two fast ones in October.
-    makeEvent({ id: '1', date: new Date(2025, 6, 5), eventType: 'km_10', time: '01:00:00' }),
-    makeEvent({ id: '2', date: new Date(2026, 6, 5), eventType: 'km_10', time: '00:58:00' }),
-    makeEvent({ id: '3', date: new Date(2025, 9, 5), eventType: 'km_10', time: '00:50:00' }),
-    makeEvent({ id: '4', date: new Date(2026, 9, 5), eventType: 'km_10', time: '00:52:00' }),
+    makeEvent({ id: '1', date: new Date(2022, 2, 5), eventType: 'km_10', time: '00:45:00' }),
+    makeEvent({ id: '2', date: new Date(2022, 3, 5), eventType: 'km_10', time: '00:45:00' }),
+    makeEvent({ id: '3', date: new Date(2022, 4, 5), eventType: 'km_10', time: '00:45:00' }),
+    makeEvent({ id: '4', date: new Date(2022, 6, 5), eventType: 'km_10', time: '00:46:30' }),
+    makeEvent({ id: '5', date: new Date(2025, 2, 5), eventType: 'km_10', time: '00:50:00' }),
+    makeEvent({ id: '6', date: new Date(2025, 3, 5), eventType: 'km_10', time: '00:50:00' }),
+    makeEvent({ id: '7', date: new Date(2025, 4, 5), eventType: 'km_10', time: '00:50:00' }),
+    makeEvent({ id: '8', date: new Date(2025, 6, 5), eventType: 'km_10', time: '00:51:40' }),
   ])
 
   it('always returns twelve months, empty ones included', () => {
@@ -17,19 +21,18 @@ describe('computeSeasonality', () => {
 
     expect(seasonality.months).toHaveLength(12)
     expect(seasonality.months[0]!.races).toBe(0)
-    expect(seasonality.months[0]!.averageIndex).toBeNull()
-    expect(seasonality.coveredMonths).toBe(2)
+    expect(seasonality.months[0]!.averageDelta).toBeNull()
+    expect(seasonality.coveredMonths).toBe(4)
   })
 
-  it('aggregates across years and ranks the months', () => {
+  it('measures each month against the form of its own year', () => {
     const seasonality = computeSeasonality(results, 10)
 
-    expect(seasonality.months[6]!.races).toBe(2)
-    expect(seasonality.bestMonth!.month).toBe(9)
+    expect(seasonality.months[2]!.averageDelta).toBeCloseTo(0)
+    expect(seasonality.months[6]!.averageDelta).toBeCloseTo(-3, 0)
+    // Spring holds both years, so no spring month stands clear of another.
+    expect(seasonality.bestMonth).toBeNull()
     expect(seasonality.worstMonth!.month).toBe(6)
-    expect(seasonality.bestMonth!.averageIndex!).toBeGreaterThan(
-      seasonality.worstMonth!.averageIndex!,
-    )
   })
 
   it('has no ranking without results', () => {

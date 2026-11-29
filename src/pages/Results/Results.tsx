@@ -53,6 +53,7 @@ import {
   computeSeasonSummary,
 } from '../../utils/analytics/season'
 import { computeSeasonality } from '../../utils/analytics/seasonality'
+import { computeTemperatureForm, formatTemperatureBand } from '../../utils/analytics/temperature'
 import {
   ANALYSIS_HORIZONS,
   buildResultsListPath,
@@ -77,9 +78,9 @@ const CumulativeSeasonChart = lazy(() =>
     default: module.CumulativeSeasonChart,
   })),
 )
-const SeasonalityChart = lazy(() =>
-  import('../../components/Charts/SeasonalityChart').then((module) => ({
-    default: module.SeasonalityChart,
+const FormDeltaChart = lazy(() =>
+  import('../../components/Charts/FormDeltaChart').then((module) => ({
+    default: module.FormDeltaChart,
   })),
 )
 const PacingChart = lazy(() =>
@@ -102,6 +103,7 @@ const MIN_PERCENTILE_POINTS = 3
 const MIN_SEASONS = 2
 const MIN_SEASONALITY_MONTHS = 8
 const MIN_HEATMAP_RACES = 4
+const MIN_TEMPERATURE_RACES = 8
 
 function ChartSkeleton() {
   return <div className="h-56 animate-pulse rounded-xl bg-border/60 sm:h-64" aria-hidden />
@@ -196,6 +198,10 @@ export function Results() {
     () => computeSeasonality(results, referenceKm),
     [results, referenceKm],
   )
+  const temperatureForm = useMemo(
+    () => computeTemperatureForm(results, referenceKm),
+    [results, referenceKm],
+  )
 
   const percentiles = useMemo(() => buildPercentileSeries(results), [results])
   const seasonPercentiles = useMemo(
@@ -270,6 +276,7 @@ export function Results() {
     : formatEventTypeLabel('km_10')
 
   const hasAnyResult = allResults.length > 0
+  const shortMonth = new Intl.DateTimeFormat(i18n.language, { month: 'short' })
 
   const horizonOptions = ANALYSIS_HORIZONS.map((value) => ({
     value,
@@ -527,7 +534,46 @@ export function Results() {
                     >
                       <div className="rounded-xl border border-border bg-surface p-4">
                         <Suspense fallback={<ChartSkeleton />}>
-                          <SeasonalityChart seasonality={seasonality} />
+                          <FormDeltaChart
+                            labels={seasonality.months.map((month) =>
+                              shortMonth.format(new Date(2026, month.month, 1)),
+                            )}
+                            buckets={seasonality.months}
+                            best={seasonality.bestMonth}
+                            worst={seasonality.worstMonth}
+                          />
+                        </Suspense>
+                      </div>
+                    </AnalysisSection>
+
+                    <AnalysisSection
+                      title={t('analysis.temperatureTitle')}
+                      hint={t('analysis.temperatureHint')}
+                      empty={
+                        temperatureForm.races < MIN_TEMPERATURE_RACES
+                          ? t('analysis.temperatureEmpty', { count: MIN_TEMPERATURE_RACES })
+                          : undefined
+                      }
+                      aside={
+                        temperatureForm.bestBand && temperatureForm.races >= MIN_TEMPERATURE_RACES
+                          ? (
+                              <p className="text-sm text-muted">
+                                {t('analysis.temperatureBest', {
+                                  band: formatTemperatureBand(temperatureForm.bestBand),
+                                })}
+                              </p>
+                            )
+                          : undefined
+                      }
+                    >
+                      <div className="rounded-xl border border-border bg-surface p-4">
+                        <Suspense fallback={<ChartSkeleton />}>
+                          <FormDeltaChart
+                            labels={temperatureForm.bands.map(formatTemperatureBand)}
+                            buckets={temperatureForm.bands}
+                            best={temperatureForm.bestBand}
+                            worst={temperatureForm.worstBand}
+                          />
                         </Suspense>
                       </div>
                     </AnalysisSection>

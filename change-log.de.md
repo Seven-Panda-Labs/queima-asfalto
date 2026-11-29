@@ -10,6 +10,11 @@
 
 - **Wettervorhersage:** in den zwei Wochen vor einem Rennen mit Ort zeigt die Eventseite das Wetter des Tages: Himmel, Temperatur, Regen und Wind. Bei einem parkrun für 9:00 Uhr.
 - **Bedingungen am Renntag:** die Seite eines gelaufenen Rennens mit Ort zeigt das Wetter des Tages: Himmel, Temperatur, Regen, Wind und Taupunkt. Mit Aktivitätsdatei für die Stunden des Rennens und am Startort. Auch bei älteren Rennen. Bei einem parkrun ohne Datei für 9:00 Uhr.
+- **Temperatur in der Analyse:** unter Saison für Saison, wie weit über oder unter deiner damaligen Form du bei jeder Temperatur gelaufen bist, in 5-°C-Stufen, Frost getrennt.
+
+### Geändert
+
+- **Saisonalität:** jeder Monat zeigt, wie weit über oder unter deiner damaligen Form du gelaufen bist, statt des Durchschnittsindex. Ein gutes Jahr lässt seine Monate nicht mehr besser aussehen.
 
 ---
 
