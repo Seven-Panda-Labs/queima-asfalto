@@ -10,6 +10,11 @@
 
 - **Prévisions météo :** dans les deux semaines avant une course avec un lieu, la page de l'événement affiche le temps prévu pour le jour : ciel, température, pluie et vent. Pour un parkrun, à 9 h.
 - **Conditions de course :** la page d'une course déjà courue, avec un lieu, affiche le temps qu'il faisait ce jour-là : ciel, température, pluie, vent et point de rosée. Avec un fichier d'activité, sur les heures de la course et au lieu du départ. Aussi pour les courses anciennes. Pour un parkrun sans fichier, à 9 h.
+- **Température dans l'analyse :** dans Saison par saison, à quel point tu as couru au-dessus ou en dessous de ta forme du moment selon la température, par tranches de 5 °C, le gel à part.
+
+### Modifié
+
+- **Saisonnalité :** chaque mois montre à quel point tu as couru au-dessus ou en dessous de ta forme du moment, et non l'indice moyen. Une bonne année n'embellit plus les mois où elle est tombée.
 
 ---
 

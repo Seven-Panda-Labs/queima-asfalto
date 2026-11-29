@@ -10,6 +10,11 @@
 
 - **Previsão meteorológica:** nas duas semanas antes de uma prova com local, a página do evento mostra o tempo previsto para o dia: céu, temperatura, chuva e vento. Num parkrun, às 9h.
 - **Condições na prova:** a página de uma prova já corrida, com local, mostra o tempo que fez nesse dia: céu, temperatura, chuva, vento e ponto de orvalho. Com ficheiro de atividade, nas horas da prova e no sítio da partida. Também nas provas antigas. Num parkrun sem ficheiro, às 9h.
+- **Temperatura na análise:** em Época a época, quanto acima ou abaixo da tua forma na altura correste em cada temperatura, de 5 em 5 °C, com as negativas à parte.
+
+### Alterado
+
+- **Sazonalidade:** cada mês mostra quanto acima ou abaixo da tua forma na altura correste, e não o índice médio. Um ano bom já não faz parecer melhores os meses em que calhou.
 
 ---
 

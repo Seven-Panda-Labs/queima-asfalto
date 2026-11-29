@@ -1,12 +1,12 @@
-import { buildEquivalentSeries } from './equivalence'
+import { buildFormDeltas, standouts } from './formDelta'
 import type { AnalysableResult } from './results'
 
 export type SeasonalityMonth = {
   /** 0 is January. */
   month: number
   races: number
-  /** Mean form index for that month across every year. */
-  averageIndex: number | null
+  /** Mean index points above (+) or below (-) the runner's form at the time, across every year. */
+  averageDelta: number | null
 }
 
 export type Seasonality = {
@@ -22,40 +22,29 @@ export function computeSeasonality(
   results: AnalysableResult[],
   referenceKm: number,
 ): Seasonality {
-  const series = buildEquivalentSeries(results, referenceKm)
-
   const buckets = Array.from({ length: 12 }, (_, month) => ({
     month,
     races: 0,
-    indexSum: 0,
+    deltaSum: 0,
   }))
 
-  for (const point of series) {
+  for (const { point, delta } of buildFormDeltas(results, referenceKm)) {
     const bucket = buckets[point.result.date.getMonth()]!
     bucket.races += 1
-    bucket.indexSum += point.index
+    bucket.deltaSum += delta
   }
 
   const months: SeasonalityMonth[] = buckets.map((bucket) => ({
     month: bucket.month,
     races: bucket.races,
-    averageIndex: bucket.races > 0 ? bucket.indexSum / bucket.races : null,
+    averageDelta: bucket.races > 0 ? bucket.deltaSum / bucket.races : null,
   }))
-
-  const ranked = months.filter(
-    (month): month is SeasonalityMonth & { averageIndex: number } => month.averageIndex !== null,
-  )
+  const { best, worst } = standouts(months)
 
   return {
     months,
-    bestMonth:
-      ranked.length > 0
-        ? ranked.reduce((best, month) => (month.averageIndex > best.averageIndex ? month : best))
-        : null,
-    worstMonth:
-      ranked.length > 0
-        ? ranked.reduce((worst, month) => (month.averageIndex < worst.averageIndex ? month : worst))
-        : null,
-    coveredMonths: ranked.length,
+    bestMonth: best,
+    worstMonth: worst,
+    coveredMonths: months.filter((month) => month.races > 0).length,
   }
 }
