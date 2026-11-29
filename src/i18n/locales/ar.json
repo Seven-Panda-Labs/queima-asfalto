@@ -1601,6 +1601,11 @@
     "trend": "قبل أكثر من أسبوع، هذا مجرد اتجاه عام.",
     "source": "البيانات: Open-Meteo"
   },
+  "raceWeather": {
+    "title": "ظروف السباق",
+    "precipitation": "المطر: {{value}} مم",
+    "dewPoint": "نقطة الندى: {{value}} °C"
+  },
   "findRaces": {
     "greeting": "استكشاف",
     "title": "ابحث عن سباقات",

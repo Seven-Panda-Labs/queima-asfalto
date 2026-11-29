@@ -1577,6 +1577,11 @@
     "trend": "More than a week out, this is only a trend.",
     "source": "Data: Open-Meteo"
   },
+  "raceWeather": {
+    "title": "Race-day conditions",
+    "precipitation": "Rain: {{value}} mm",
+    "dewPoint": "Dew point: {{value}} °C"
+  },
   "findRaces": {
     "greeting": "Discover",
     "title": "Find races",

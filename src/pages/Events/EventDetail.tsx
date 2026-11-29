@@ -13,7 +13,7 @@ import { EventMediaUpload } from '../../components/EventMediaUpload/EventMediaUp
 import { EventTrackSection } from '../../components/EventTrack'
 import { CourseHistory } from '../../components/CourseHistory'
 import { RaceProjection } from '../../components/RaceProjection'
-import { WeatherForecast } from '../../components/WeatherForecast'
+import { RaceWeather, WeatherForecast } from '../../components/Weather'
 import { OfficialResultsLookup } from '../../components/OfficialResultsLookup/OfficialResultsLookup'
 import { EventResultEditor } from '../../components/EventResultEditor'
 import { ExternalLinkIcon, PencilIcon } from '../../components/icons/actionIcons'
@@ -59,6 +59,7 @@ import { projectRaceTime, racesPreparing } from '../../utils/analytics/racePredi
 import { canRecoverEventToBucketList, eventToBucketListItem } from '../../utils/eventToBucketList'
 import { eventHasCoordinates } from '../../services/eventGeocoding'
 import { forecastAvailable } from '../../services/weatherForecast'
+import { raceWeatherQuery } from '../../services/raceWeather'
 import {
   hasEventsAccess,
   hasSharedResultsAccess,
@@ -630,6 +631,9 @@ export function EventDetail() {
         ) : null}
 
         {forecastAvailable(event) ? <WeatherForecast key={event.id} event={event} /> : null}
+        {!isSharedView && raceWeatherQuery(event) ? (
+          <RaceWeather key={event.id} event={event} />
+        ) : null}
 
         {!isSharedView && event.notes ? (
           <dl className="mt-6 rounded-xl border border-border bg-surface px-5">

@@ -9,6 +9,7 @@
 ### Added
 
 - **Weather forecast:** in the two weeks before a race with a location, the event page shows the day's forecast: sky, temperature, rain and wind. For a parkrun, at 9:00.
+- **Race-day conditions:** the page of a race already run, with a location, shows the weather on the day: sky, temperature, rain, wind and dew point. Older races too. For a parkrun, at 9:00.
 
 ---
 

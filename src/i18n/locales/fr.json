@@ -1577,6 +1577,11 @@
     "trend": "À plus d'une semaine, ce n'est qu'une tendance.",
     "source": "Données : Open-Meteo"
   },
+  "raceWeather": {
+    "title": "Conditions de course",
+    "precipitation": "Pluie : {{value}} mm",
+    "dewPoint": "Point de rosée : {{value}} °C"
+  },
   "findRaces": {
     "greeting": "Découvrir",
     "title": "Trouver des courses",

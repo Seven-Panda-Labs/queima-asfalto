@@ -9,6 +9,7 @@
 ### Adicionado
 
 - **Previsão meteorológica:** nas duas semanas antes de uma prova com local, a página do evento mostra o tempo previsto para o dia: céu, temperatura, chuva e vento. Num parkrun, às 9h.
+- **Condições na prova:** a página de uma prova já corrida, com local, mostra o tempo que fez nesse dia: céu, temperatura, chuva, vento e ponto de orvalho. Também nas provas antigas. Num parkrun, às 9h.
 
 ---
 

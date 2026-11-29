@@ -449,6 +449,20 @@ describe('firestore.rules', () => {
       )
     })
 
+    it('lets the owner store race conditions as a map, and nothing else', async () => {
+      const ownerId = 'user-alice'
+      const eventId = 'event-1'
+      await seedEvent(ownerId, eventId)
+      const db = testEnv.authenticatedContext(ownerId).firestore()
+
+      await assertSucceeds(
+        db.collection('events').doc(eventId).update({
+          weather: { day: '2026-06-01', condition: 'clear', temperatureLow: 14, temperatureHigh: 22 },
+        }),
+      )
+      await assertFails(db.collection('events').doc(eventId).update({ weather: 'sunny' }))
+    })
+
     it('rejects create when userId does not match auth', async () => {
       const db = testEnv.authenticatedContext('user-alice').firestore()
       await assertFails(

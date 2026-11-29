@@ -93,7 +93,7 @@ The parkrun catalog lives in `parkrunCatalog/global`. Without it, or when it is 
 
 The operator is responsible for the terms of use of the sites the instance reads. Results lookup runs on demand, one user request at a time, with a per-user rate limit. The catalog harvest crawls third-party sitemaps daily only if `DISCOVERY_SOURCES` is set; read each source's `robots.txt` and terms first. parkrun and MaxFunSports are never looked up: runners upload the official PDF instead. The in-app notice is at `/aviso-resultados` ([`timing-disclaimer.md`](../timing-disclaimer.md)).
 
-The weather forecast on upcoming events calls [Open-Meteo](https://open-meteo.com/) from the browser, without a key. Its free API is for [non-commercial use only](https://open-meteo.com/en/terms): an instance with any revenue needs a paid plan.
+The weather on events (the forecast ahead, the conditions after) calls [Open-Meteo](https://open-meteo.com/) from the browser, without a key. Its free API is for [non-commercial use only](https://open-meteo.com/en/terms): an instance with any revenue needs a paid plan. Races run before the instance had this get their conditions from `npm run backfill:event-weather`.
 
 ## Troubleshooting
 

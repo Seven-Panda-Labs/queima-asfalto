@@ -1577,6 +1577,11 @@
     "trend": "A mais de uma semana, é só uma tendência.",
     "source": "Dados: Open-Meteo"
   },
+  "raceWeather": {
+    "title": "Condições na prova",
+    "precipitation": "Chuva: {{value}} mm",
+    "dewPoint": "Ponto de orvalho: {{value}} °C"
+  },
   "findRaces": {
     "greeting": "Descobrir",
     "title": "Encontrar provas",

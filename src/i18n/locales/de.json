@@ -1577,6 +1577,11 @@
     "trend": "Mehr als eine Woche voraus ist das nur ein Trend.",
     "source": "Daten: Open-Meteo"
   },
+  "raceWeather": {
+    "title": "Bedingungen am Renntag",
+    "precipitation": "Regen: {{value}} mm",
+    "dewPoint": "Taupunkt: {{value}} °C"
+  },
   "findRaces": {
     "greeting": "Entdecken",
     "title": "Rennen finden",

@@ -9,6 +9,7 @@
 ### Hinzugefügt
 
 - **Wettervorhersage:** in den zwei Wochen vor einem Rennen mit Ort zeigt die Eventseite das Wetter des Tages: Himmel, Temperatur, Regen und Wind. Bei einem parkrun für 9:00 Uhr.
+- **Bedingungen am Renntag:** die Seite eines gelaufenen Rennens mit Ort zeigt das Wetter des Tages: Himmel, Temperatur, Regen, Wind und Taupunkt. Auch bei älteren Rennen. Bei einem parkrun für 9:00 Uhr.
 
 ---
 

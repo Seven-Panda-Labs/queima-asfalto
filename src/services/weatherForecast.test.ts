@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import type { Event } from '../types/Event'
-import { fetchWeatherForecast, forecastAvailable, weatherCondition } from './weatherForecast'
+import { fetchWeatherForecast, forecastAvailable } from './weatherForecast'
 
 const today = new Date(2026, 10, 29)
 
@@ -30,18 +30,6 @@ function respondWith(body: unknown) {
 
 afterEach(() => {
   vi.unstubAllGlobals()
-})
-
-describe('weatherCondition', () => {
-  it('folds WMO codes into what a runner plans for', () => {
-    expect(weatherCondition(0)).toBe('clear')
-    expect(weatherCondition(2)).toBe('partlyCloudy')
-    expect(weatherCondition(45)).toBe('fog')
-    expect(weatherCondition(53)).toBe('drizzle')
-    expect(weatherCondition(81)).toBe('rain')
-    expect(weatherCondition(86)).toBe('snow')
-    expect(weatherCondition(95)).toBe('thunderstorm')
-  })
 })
 
 describe('forecastAvailable', () => {
