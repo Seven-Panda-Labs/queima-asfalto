@@ -11,11 +11,14 @@ export function useFirestoreSync(): FirestoreSyncStatus {
   const isOnline = useOnlineStatus()
   const [hasPendingWrites, setHasPendingWrites] = useState(false)
 
+  const [watching, setWatching] = useState(user?.uid)
+  if (watching !== user?.uid) {
+    setWatching(user?.uid)
+    setHasPendingWrites(false)
+  }
+
   useEffect(() => {
-    if (!user) {
-      setHasPendingWrites(false)
-      return
-    }
+    if (!user) return
 
     const unsubscribe = onSnapshot(
       eventsCollectionQuery(user.uid),

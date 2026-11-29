@@ -1,4 +1,4 @@
-import { lazy, Suspense, useMemo } from 'react'
+import { lazy, Suspense, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useSearchParams } from 'react-router-dom'
 import { AnalysisSection } from '../../components/Analysis/AnalysisSection'
@@ -120,7 +120,7 @@ function AnalysisSkeleton() {
 
 export function Results() {
   const { t, i18n } = useTranslation()
-  const currentYear = new Date().getFullYear()
+  const [currentYear] = useState(() => new Date().getFullYear())
   const [searchParams, setSearchParams] = useSearchParams()
   const { activeOwnerId, activeOwner, isSharedView } = useSharedSection('results')
 

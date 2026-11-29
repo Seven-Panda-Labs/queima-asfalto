@@ -18,21 +18,22 @@ type UseEventsOptions = EventFilters
 export function useEvents(options: UseEventsOptions = {}) {
   const { user } = useAuth()
   const [events, setEvents] = useState<Event[]>([])
-  const [loading, setLoading] = useState(true)
+  const [loading, setLoading] = useState(Boolean(user))
   const [error, setError] = useState<string | null>(null)
+
+  const [watching, setWatching] = useState(user?.uid)
+  if (watching !== user?.uid) {
+    setWatching(user?.uid)
+    setEvents([])
+    setLoading(Boolean(user))
+    setError(null)
+  }
 
   const statusFilter = options.status ?? 'all'
   const yearFilter = options.year ?? 'all'
 
   useEffect(() => {
-    if (!user) {
-      setEvents([])
-      setLoading(false)
-      return
-    }
-
-    setLoading(true)
-    setError(null)
+    if (!user) return
 
     const unsubscribe = onSnapshot(
       eventsCollectionQuery(user.uid),

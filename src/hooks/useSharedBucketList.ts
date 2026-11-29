@@ -26,41 +26,53 @@ export function useSharedBucketList(ownerId: string | null) {
     return true
   }, [])
 
-  const refresh = useCallback(async () => {
+  const load = useCallback((owner: string) => {
+    const hasCache = getSharedBucketListCache(owner) !== undefined
+    return fetchSharedSnapshot(owner, ['bucketList'])
+      .then((snapshot) => {
+        const entry = {
+          items: snapshot.bucketList,
+          ownerDisplayName: snapshot.ownerDisplayName,
+          canWrite: snapshot.permissions.bucketList === 'write',
+        }
+        setSharedBucketListCache(owner, entry)
+        setItems(entry.items)
+        setOwnerDisplayName(entry.ownerDisplayName)
+        setCanWrite(entry.canWrite)
+      })
+      .catch((loadError) => {
+        setError(reportLoadError(loadError, 'shares.loadError', 'useSharedBucketList'))
+        if (!hasCache) setItems([])
+      })
+      .finally(() => setLoading(false))
+  }, [])
+
+  // Adjusted while rendering, not in the effect, so a cached owner shows at once.
+  // Starts at null because the initial state is the no-owner one.
+  const [watching, setWatching] = useState<string | null>(null)
+  if (watching !== ownerId) {
+    setWatching(ownerId)
     if (!ownerId) {
       setItems([])
       setOwnerDisplayName('')
       setCanWrite(false)
       setLoading(false)
-      return
+    } else {
+      if (!applyCache(ownerId)) setLoading(true)
+      setError(null)
     }
-
-    const hasCache = applyCache(ownerId)
-    if (!hasCache) setLoading(true)
-    setError(null)
-
-    try {
-      const snapshot = await fetchSharedSnapshot(ownerId, ['bucketList'])
-      const entry = {
-        items: snapshot.bucketList,
-        ownerDisplayName: snapshot.ownerDisplayName,
-        canWrite: snapshot.permissions.bucketList === 'write',
-      }
-      setSharedBucketListCache(ownerId, entry)
-      setItems(entry.items)
-      setOwnerDisplayName(entry.ownerDisplayName)
-      setCanWrite(entry.canWrite)
-    } catch (loadError) {
-      setError(reportLoadError(loadError, 'shares.loadError', 'useSharedBucketList'))
-      if (!hasCache) setItems([])
-    } finally {
-      setLoading(false)
-    }
-  }, [ownerId, applyCache])
+  }
 
   useEffect(() => {
-    void refresh()
-  }, [refresh])
+    if (ownerId) void load(ownerId)
+  }, [ownerId, load])
+
+  const refresh = useCallback(async () => {
+    if (!ownerId) return
+    if (!applyCache(ownerId)) setLoading(true)
+    setError(null)
+    await load(ownerId)
+  }, [ownerId, applyCache, load])
 
   const addItem = useCallback(
     async (data: BucketListItemCreate) => {

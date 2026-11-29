@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { DayField } from '../DatePicker'
 import { formatEventTypeLabel } from '../../i18n/formatters'
@@ -51,17 +51,22 @@ export function ScheduleRaceDialog({
   const [day, setDay] = useState<string | undefined>(undefined)
   const [error, setError] = useState(false)
 
-  useEffect(() => {
-    if (!open || !race) return
-    setSelected(disciplines[0] ?? null)
-    setError(false)
-  }, [open, race, disciplines])
+  const [openedWith, setOpenedWith] = useState<[boolean, typeof race, typeof disciplines]>()
+  if (openedWith?.[0] !== open || openedWith[1] !== race || openedWith[2] !== disciplines) {
+    setOpenedWith([open, race, disciplines])
+    if (open && race) {
+      setSelected(disciplines[0] ?? null)
+      setError(false)
+    }
+  }
 
   // Separately, because the catalog is read after the dialog opens: setting the
   // day with the rest would set it to nothing.
-  useEffect(() => {
+  const [offeredWith, setOfferedWith] = useState<[boolean, typeof offer]>()
+  if (offeredWith?.[0] !== open || offeredWith[1] !== offer) {
+    setOfferedWith([open, offer])
     if (open) setDay(offer?.raceDate)
-  }, [open, offer])
+  }
 
   if (!open || !race) return null
 

@@ -15,18 +15,19 @@ import { reportLoadError } from '../utils/loadError'
 export function useBucketList() {
   const { user } = useAuth()
   const [items, setItems] = useState<BucketListItem[]>([])
-  const [loading, setLoading] = useState(true)
+  const [loading, setLoading] = useState(Boolean(user))
   const [error, setError] = useState<string | null>(null)
 
-  useEffect(() => {
-    if (!user) {
-      setItems([])
-      setLoading(false)
-      return
-    }
-
-    setLoading(true)
+  const [watching, setWatching] = useState(user?.uid)
+  if (watching !== user?.uid) {
+    setWatching(user?.uid)
+    setItems([])
+    setLoading(Boolean(user))
     setError(null)
+  }
+
+  useEffect(() => {
+    if (!user) return
 
     const unsubscribe = onSnapshot(
       bucketListCollectionQuery(user.uid),

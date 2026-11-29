@@ -87,10 +87,17 @@ export function Events() {
   const { t } = useTranslation()
   const { user } = useAuth()
   const { addItem } = useBucketList()
-  const currentYear = new Date().getFullYear()
+  const [today] = useState(() => new Date())
+  const currentYear = today.getFullYear()
   const [searchParams, setSearchParams] = useSearchParams()
   const defaultView = getEventsViewMode(user?.uid)
-  const filters = parseEventsListSearchParams(searchParams, currentYear, defaultView)
+  // Memoised so the memos that read these filters hold: the React Compiler cannot
+  // tell that `returnTo` is a string, so it takes every call `returnTo` is passed
+  // to as a possible change to the filters it was built from.
+  const filters = useMemo(
+    () => parseEventsListSearchParams(searchParams, currentYear, defaultView),
+    [searchParams, currentYear, defaultView],
+  )
   const { status: statusFilter, year: yearFilter, view: viewMode } = filters
   const { activeOwnerId, activeOwner, isSharedView } = useSharedSection('events')
   const returnTo = buildEventsListPath(filters, currentYear, activeOwnerId)
@@ -153,13 +160,13 @@ export function Events() {
 
   const calendarInitialMonth = useMemo(() => {
     if (typeof yearFilter === 'number') {
-      return new Date(yearFilter, new Date().getMonth(), 1)
+      return new Date(yearFilter, today.getMonth(), 1)
     }
     if (events.length > 0) {
       return new Date(events[0].date.getFullYear(), events[0].date.getMonth(), 1)
     }
-    return new Date()
-  }, [yearFilter, events])
+    return today
+  }, [yearFilter, events, today])
 
   function eventActions(event: Event): RowAction[] {
     const site = eventSites.get(event.id)

@@ -101,31 +101,37 @@ export function AdminCatalog() {
   const [reading, setReading] = useState(false)
   const [sweeping, setSweeping] = useState(false)
 
-  const load = useCallback(
-    async (after?: StaleCursor) => {
-      setLoading(true)
-      setError(null)
-      try {
-        const page = await listStaleForAdmin(PAGE_SIZE, after)
-        setStale((current) => (after ? [...current, ...page.races] : page.races))
-        setNext(page.nextCursor)
-        // Only when the list starts over: paging through does not change how
-        // many are waiting, and asking again would only cost a round trip.
-        if (!after) void countStaleForAdmin().then(setWaiting).catch(() => setWaiting(null))
-        return page.nextCursor
-      } catch {
-        setError(t('admin.catalogLoadError'))
-        return undefined
-      } finally {
-        setLoading(false)
-      }
-    },
+  const fetchPage = useCallback(
+    (after?: StaleCursor) =>
+      listStaleForAdmin(PAGE_SIZE, after)
+        .then((page) => {
+          setStale((current) => (after ? [...current, ...page.races] : page.races))
+          setNext(page.nextCursor)
+          // Only when the list starts over: paging through does not change how
+          // many are waiting, and asking again would only cost a round trip.
+          if (!after) void countStaleForAdmin().then(setWaiting).catch(() => setWaiting(null))
+          return page.nextCursor
+        })
+        .catch(() => {
+          setError(t('admin.catalogLoadError'))
+          return undefined
+        })
+        .finally(() => setLoading(false)),
     [t],
   )
 
+  const load = useCallback(
+    (after?: StaleCursor) => {
+      setLoading(true)
+      setError(null)
+      return fetchPage(after)
+    },
+    [fetchPage],
+  )
+
   useEffect(() => {
-    void load()
-  }, [load])
+    void fetchPage()
+  }, [fetchPage])
 
   const search = async () => {
     if (!term.trim()) {

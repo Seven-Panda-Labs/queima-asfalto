@@ -1,4 +1,5 @@
 import '@testing-library/jest-dom/vitest'
+import { useEffect } from 'react'
 import { act, cleanup, render, screen } from '@testing-library/react'
 import { MemoryRouter, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
@@ -35,11 +36,16 @@ let controls: {
 
 function Probe() {
   const location = useLocation()
-  controls = { view: useSharedView(), goals: useSharedSection('goals'), navigate: useNavigate() }
+  const view = useSharedView()
+  const goals = useSharedSection('goals')
+  const navigate = useNavigate()
+  useEffect(() => {
+    controls = { view, goals, navigate }
+  })
   return (
     <>
       <p data-testid="location">{location.pathname + location.search}</p>
-      <p data-testid="viewed">{controls.view.viewedOwner?.ownerId ?? 'mine'}</p>
+      <p data-testid="viewed">{view.viewedOwner?.ownerId ?? 'mine'}</p>
     </>
   )
 }

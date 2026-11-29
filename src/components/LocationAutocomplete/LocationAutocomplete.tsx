@@ -37,11 +37,7 @@ export function LocationAutocomplete({
 
     if (!userIsTypingRef.current) return
 
-    if (value.trim().length < 3) {
-      setSuggestions([])
-      setOpen(false)
-      return
-    }
+    if (value.trim().length < 3) return
 
     let cancelled = false
     const timer = window.setTimeout(() => {
@@ -97,6 +93,10 @@ export function LocationAutocomplete({
         onChange={(event) => {
           userIsTypingRef.current = true
           onChange(event.target.value)
+          if (event.target.value.trim().length < 3) {
+            setSuggestions([])
+            setOpen(false)
+          }
         }}
         onFocus={() => {
           if (suggestions.length > 0) setOpen(true)

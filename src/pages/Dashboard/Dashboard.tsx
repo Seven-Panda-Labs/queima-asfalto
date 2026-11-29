@@ -46,7 +46,7 @@ const FEATURED_TARGETS = 3
 export function Dashboard() {
   const { t, i18n } = useTranslation()
   const { user } = useAuth()
-  const currentYear = new Date().getFullYear()
+  const [currentYear] = useState(() => new Date().getFullYear())
   const { allEvents, loading: eventsLoading, error: eventsError } = useEvents()
   const { items: bucketListItems, editItem: editBucketListItem } = useBucketList()
   const { entries: raceEntries } = useRaceEntries()

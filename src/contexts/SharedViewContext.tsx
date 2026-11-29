@@ -119,15 +119,19 @@ export function SharedViewProvider({ children }: { children: ReactNode }) {
   const navigate = useNavigate()
   const [searchParams, setSearchParams] = useSearchParams()
   const urlOwnerId = searchParams.get('owner')
-  const [storedOwnerId, setStoredOwnerId] = useState<string | null>(readStored)
+  const [storedOwnerId, setStoredOwnerId] = useState<string | null>(
+    () => urlOwnerId ?? readStored(),
+  )
 
   // Only when the param changes: a param still in the URL must not undo a
   // choice just made in the account menu.
+  const [adoptedUrlOwnerId, setAdoptedUrlOwnerId] = useState(urlOwnerId)
+  if (adoptedUrlOwnerId !== urlOwnerId) {
+    setAdoptedUrlOwnerId(urlOwnerId)
+    if (urlOwnerId) setStoredOwnerId(urlOwnerId)
+  }
   useEffect(() => {
-    if (urlOwnerId) {
-      setStoredOwnerId(urlOwnerId)
-      writeStored(urlOwnerId)
-    }
+    if (urlOwnerId) writeStored(urlOwnerId)
   }, [urlOwnerId])
 
   // Each list page used to fetch shares on mount; keep that, so a share

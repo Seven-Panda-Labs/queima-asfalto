@@ -10,19 +10,20 @@ import { reportLoadError } from '../utils/loadError'
 export function useNotificationPrefs() {
   const { user } = useAuth()
   const [prefs, setPrefs] = useState<NotificationPrefs>(DEFAULT_NOTIFICATION_PREFS)
-  const [loading, setLoading] = useState(true)
+  const [loading, setLoading] = useState(Boolean(user))
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
-  useEffect(() => {
-    if (!user) {
-      setPrefs(DEFAULT_NOTIFICATION_PREFS)
-      setLoading(false)
-      return
-    }
-
-    setLoading(true)
+  const [watching, setWatching] = useState(user?.uid)
+  if (watching !== user?.uid) {
+    setWatching(user?.uid)
+    setPrefs(DEFAULT_NOTIFICATION_PREFS)
+    setLoading(Boolean(user))
     setError(null)
+  }
+
+  useEffect(() => {
+    if (!user) return
 
     void getNotificationPrefs(user.uid)
       .then(setPrefs)

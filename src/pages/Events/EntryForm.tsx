@@ -137,12 +137,10 @@ export function EntryForm() {
   const [catalogRace, setCatalogRace] = useState<RaceCatalogEntry | null>(null)
   const [catalogSettled, setCatalogSettled] = useState(false)
 
+  if (!catalogSettled && !loadingEvent && !catalogRaceId) setCatalogSettled(true)
+
   useEffect(() => {
-    if (loadingEvent) return
-    if (!catalogRaceId) {
-      setCatalogSettled(true)
-      return
-    }
+    if (loadingEvent || !catalogRaceId) return
     void loadCatalogRace(catalogRaceId).then((entry) => {
       setCatalogRace(entry)
       setCatalogSettled(true)
@@ -165,13 +163,12 @@ export function EntryForm() {
   const [saving, setSaving] = useState(false)
   const [errors, setErrors] = useState<Record<string, string>>({})
 
-  useEffect(() => {
-    // The catalog has to have settled first, or the form hydrates empty and the
-    // suggestion arrives too late to be in it.
-    if (hydrated || loadingEvent || entriesLoading || !catalogSettled) return
+  // The catalog has to have settled first, or the form hydrates empty and the
+  // suggestion arrives too late to be in it.
+  if (!hydrated && !loadingEvent && !entriesLoading && catalogSettled) {
     setForm(toFormState(existing, offer))
     setHydrated(true)
-  }, [hydrated, loadingEvent, entriesLoading, existing, offer, catalogSettled])
+  }
 
   /**
    * Whether to ask this runner what they paid.

@@ -24,11 +24,13 @@ export function DatePicker({ id, value, onChange, hasError = false }: DatePicker
   const containerRef = useRef<HTMLDivElement>(null)
   const [open, setOpen] = useState(false)
   const [viewMonth, setViewMonth] = useState(() => startOfMonth(value))
-  const today = new Date()
+  const [today, setToday] = useState(() => new Date())
 
-  useEffect(() => {
+  const [shownValue, setShownValue] = useState(value)
+  if (shownValue !== value) {
+    setShownValue(value)
     setViewMonth(startOfMonth(value))
-  }, [value])
+  }
 
   useEffect(() => {
     if (!open) return
@@ -60,7 +62,10 @@ export function DatePicker({ id, value, onChange, hasError = false }: DatePicker
         id={inputId}
         aria-expanded={open}
         aria-haspopup="dialog"
-        onClick={() => setOpen((current) => !current)}
+        onClick={() => {
+          setOpen((current) => !current)
+          setToday(new Date())
+        }}
         className={[
           'flex w-full items-center justify-between rounded-md border bg-surface px-3 py-2 text-start text-sm transition-colors hover:bg-background',
           hasError ? 'border-danger' : 'border-border',

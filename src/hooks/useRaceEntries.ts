@@ -15,18 +15,19 @@ import { reportLoadError } from '../utils/loadError'
 export function useRaceEntries() {
   const { user } = useAuth()
   const [entries, setEntries] = useState<RaceEntry[]>([])
-  const [loading, setLoading] = useState(true)
+  const [loading, setLoading] = useState(Boolean(user))
   const [error, setError] = useState<string | null>(null)
 
-  useEffect(() => {
-    if (!user) {
-      setEntries([])
-      setLoading(false)
-      return
-    }
-
-    setLoading(true)
+  const [watching, setWatching] = useState(user?.uid)
+  if (watching !== user?.uid) {
+    setWatching(user?.uid)
+    setEntries([])
+    setLoading(Boolean(user))
     setError(null)
+  }
+
+  useEffect(() => {
+    if (!user) return
 
     return onSnapshot(
       raceEntriesCollectionQuery(user.uid),

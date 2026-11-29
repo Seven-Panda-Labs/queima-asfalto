@@ -26,20 +26,21 @@ export function usePerformanceGoals(options: UsePerformanceGoalsOptions = {}) {
   const { user } = useAuth()
   const { allEvents } = useEvents()
   const [goals, setGoals] = useState<PerformanceGoal[]>([])
-  const [loading, setLoading] = useState(true)
+  const [loading, setLoading] = useState(Boolean(user))
   const [error, setError] = useState<string | null>(null)
+
+  const [watching, setWatching] = useState(user?.uid)
+  if (watching !== user?.uid) {
+    setWatching(user?.uid)
+    setGoals([])
+    setLoading(Boolean(user))
+    setError(null)
+  }
 
   const yearFilter = options.year
 
   useEffect(() => {
-    if (!user) {
-      setGoals([])
-      setLoading(false)
-      return
-    }
-
-    setLoading(true)
-    setError(null)
+    if (!user) return
 
     const unsubscribe = onSnapshot(
       performanceGoalsCollectionQuery(user.uid),

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { PageShell } from '../../components/PageShell/PageShell'
 import { useAuth } from '../../contexts/AuthContext'
@@ -27,23 +27,16 @@ export function AdminUsers() {
   const [toDelete, setToDelete] = useState<AdminUser | null>(null)
   const [deleting, setDeleting] = useState(false)
 
-  const load = useCallback(async () => {
-    setLoading(true)
-    setError(null)
-    try {
-      const result = await listUsersForAdmin()
-      setUsers(result.users)
-      setTruncated(result.truncated)
-    } catch {
-      setError(t('admin.loadError'))
-    } finally {
-      setLoading(false)
-    }
-  }, [t])
-
   useEffect(() => {
-    void load()
-  }, [load])
+    listUsersForAdmin()
+      .then((result) => {
+        setUsers(result.users)
+        setTruncated(result.truncated)
+        setError(null)
+      })
+      .catch(() => setError(t('admin.loadError')))
+      .finally(() => setLoading(false))
+  }, [t])
 
   async function handleStatus(target: AdminUser, status: 'approved' | 'rejected') {
     setBusy({ uid: target.uid, action: status })

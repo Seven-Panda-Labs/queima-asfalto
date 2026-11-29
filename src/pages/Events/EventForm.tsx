@@ -131,31 +131,29 @@ export function EventForm() {
 
   /** A blank race opens on the first enabled discipline. A parkrun is a 5K, so
    *  that one is not overridden here. */
-  useEffect(() => {
-    if (isEditing || loadingDisciplines) return
-    if (eventKind === 'parkrun') return
+  if (
+    !isEditing &&
+    !loadingDisciplines &&
+    eventKind !== 'parkrun' &&
+    !enabledDisciplines.includes(form.eventType)
+  ) {
+    setForm((current) => ({ ...current, eventType: enabledDisciplines[0]! }))
+  }
 
-    setForm((current) =>
-      enabledDisciplines.includes(current.eventType)
-        ? current
-        : { ...current, eventType: enabledDisciplines[0]! },
-    )
-  }, [isEditing, loadingDisciplines, eventKind, enabledDisciplines])
-
-  useEffect(() => {
-    if (id) return
-
-    const state = location.state as EventFormLocationState | null
-    if (!state?.parkrunMode) return
-
-    setEventKind('parkrun')
-    setForm((current) => ({
-      ...current,
-      realDistance: '5',
-      eventType: 'km_5',
-      emoji: '🌳',
-    }))
-  }, [id, location.state])
+  const newFormState = id ? null : (location.state as EventFormLocationState | null)
+  const [appliedState, setAppliedState] = useState<EventFormLocationState | null>(null)
+  if (appliedState !== newFormState) {
+    setAppliedState(newFormState)
+    if (newFormState?.parkrunMode) {
+      setEventKind('parkrun')
+      setForm((current) => ({
+        ...current,
+        realDistance: '5',
+        eventType: 'km_5',
+        emoji: '🌳',
+      }))
+    }
+  }
 
   useEffect(() => {
     if (!id) return
@@ -213,13 +211,11 @@ export function EventForm() {
 
   const statusOptions = useMemo(() => allowedStatusesForDate(selectedDate, true), [selectedDate])
 
-  useEffect(() => {
-    const normalizedStatus = normalizeStatusForDate(form.status, selectedDate)
-    if (normalizedStatus === form.status) return
-
+  const normalizedStatus = normalizeStatusForDate(form.status, selectedDate)
+  if (normalizedStatus !== form.status) {
     setForm((current) => ({ ...current, status: normalizedStatus }))
     setStatusAdjustment({ from: form.status, to: normalizedStatus })
-  }, [form.status, selectedDate])
+  }
 
   useEffect(() => {
     if (emojiManualRef.current) return

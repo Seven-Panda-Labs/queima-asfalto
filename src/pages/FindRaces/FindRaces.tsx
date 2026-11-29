@@ -363,8 +363,8 @@ export function FindRaces() {
    * Read off the race rather than the wish, so an anchor that was scheduled, or
    * that never was a wish at all, is offered here too.
    */
+  const [now] = useState(() => Date.now())
   const anchors = useMemo(() => {
-    const now = Date.now()
     const candidates: { itemId?: string; race: SeasonRace }[] = []
 
     for (const race of races) {
@@ -394,7 +394,7 @@ export function FindRaces() {
     return candidates.sort(
       (left, right) => left.race.date.getTime() - right.race.date.getTime(),
     )
-  }, [allEvents, items, raceEntries, races])
+  }, [allEvents, items, now, raceEntries, races])
 
   const anchor = anchors.find((candidate) => candidate.race.id === anchorRaceId)?.race
 
@@ -474,14 +474,32 @@ export function FindRaces() {
   // and a fresh array of the same words would re-run the search on every
   // render.
   const nameTokens = useMemo(() => searchTokens(criteria.place), [criteria.place])
+  // Cleared and marked as searching while rendering, not in the effect: for one
+  // render the last answer would otherwise read as the answer to the new
+  // question. `searchInputs` are the effect's dependencies, and must stay so.
+  if (!filtered && catalog !== null) setCatalog(null)
+  const searchInputs = [
+    centreLat,
+    centreLng,
+    hasCentre,
+    criteria.country,
+    criteria.disciplines,
+    criteria.from,
+    criteria.to,
+    filtered,
+    nameTokens,
+    pageSize,
+    radiusKm,
+  ]
+  const [searchedInputs, setSearchedInputs] = useState<unknown[] | null>(null)
+  if (!searchedInputs || searchInputs.some((input, index) => input !== searchedInputs[index])) {
+    setSearchedInputs(searchInputs)
+    if (filtered) setSearching(true)
+  }
   useEffect(() => {
-    if (!filtered) {
-      setCatalog(null)
-      return
-    }
+    if (!filtered) return
 
     let cancelled = false
-    setSearching(true)
     const timer = setTimeout(() => {
       void searchRaceCatalog({
         country: criteria.country || undefined,
@@ -692,9 +710,16 @@ export function FindRaces() {
   }
 
   /** Any change to the criteria starts the list from the top again. */
-  useEffect(() => {
+  const [pagedCriteria, setPagedCriteria] = useState(criteria)
+  if (
+    pagedCriteria.country !== criteria.country ||
+    pagedCriteria.disciplines !== criteria.disciplines ||
+    pagedCriteria.from !== criteria.from ||
+    pagedCriteria.to !== criteria.to
+  ) {
+    setPagedCriteria(criteria)
     setPageSize(PAGE_SIZE)
-  }, [criteria.country, criteria.disciplines, criteria.from, criteria.to])
+  }
 
   function toggleDiscipline(discipline: EventType) {
     setCriteria((current) => ({

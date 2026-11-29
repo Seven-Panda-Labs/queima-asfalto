@@ -84,15 +84,9 @@ export function PerformanceGoalForm() {
   )
 
   /** A new goal opens on the first enabled discipline. */
-  useEffect(() => {
-    if (isEditing || loadingDisciplines) return
-
-    setForm((current) =>
-      enabledDisciplines.includes(current.eventType)
-        ? current
-        : { ...current, eventType: enabledDisciplines[0]! },
-    )
-  }, [isEditing, loadingDisciplines, enabledDisciplines])
+  if (!isEditing && !loadingDisciplines && !enabledDisciplines.includes(form.eventType)) {
+    setForm((current) => ({ ...current, eventType: enabledDisciplines[0]! }))
+  }
 
   // Só do ano corrente para a frente: um objetivo para um ano que já passou não
   // tem como ser cumprido. O ano do próprio objetivo entra na lista ao editar,

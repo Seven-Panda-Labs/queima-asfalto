@@ -22,10 +22,7 @@ export function useLookupCooldown(
   )
 
   useEffect(() => {
-    if (endsAt == null) {
-      setRemainingSeconds(0)
-      return
-    }
+    if (endsAt == null) return
 
     const tick = () => {
       const remainingMs = Math.max(0, endsAt - Date.now())
