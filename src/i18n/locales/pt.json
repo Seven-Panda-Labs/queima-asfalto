@@ -1574,6 +1574,7 @@
     "wind": "Vento: {{speed}} km/h",
     "wholeDay": "Mínima e máxima do dia.",
     "atHour": "Às {{time}}, hora local da partida.",
+    "between": "Das {{start}} às {{finish}}, durante a prova.",
     "trend": "A mais de uma semana, é só uma tendência.",
     "source": "Dados: Open-Meteo"
   },

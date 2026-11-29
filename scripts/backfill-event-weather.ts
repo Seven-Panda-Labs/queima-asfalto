@@ -3,8 +3,9 @@
  * Fills in `weather` on races already run that have a place and no conditions.
  *
  * The app reads the conditions when the owner opens a race; this covers the
- * races nobody has opened since. One Open-Meteo archive request per race. A dry
- * run lists the races and makes no request.
+ * races nobody has opened since. A race with a track is read over the hours it
+ * covers, like in the app. One Open-Meteo archive request per race. A dry run
+ * lists the races and makes no request.
  *
  * Scoped to one account. Pass --all-users to sweep every account on the
  * instance, which is a deliberate choice rather than the default: an admin
@@ -24,9 +25,8 @@ import { normalizeEventStatus } from '../shared/domain/eventCodes.js'
 import { isKnownParkrun } from '../shared/officialResults/parkrunEvent.js'
 import {
   fetchRaceWeather,
-  PARKRUN_START,
   raceWeatherAnswers,
-  type RaceWeatherQuery,
+  raceWeatherQueryFor,
 } from '../shared/weather/raceWeather.js'
 
 const require = createRequire(resolve(import.meta.dirname, '../functions/package.json'))
@@ -91,16 +91,22 @@ for (const event of events.docs) {
     notRun += 1
     continue
   }
-  if (typeof data.locationLat !== 'number' || typeof data.locationLng !== 'number') {
+  const track = (await event.ref.collection('track').doc('current').get()).data()
+  const located = typeof data.locationLat === 'number' && typeof data.locationLng === 'number'
+  const raceQuery = raceWeatherQueryFor({
+    day,
+    latitude: located ? data.locationLat : undefined,
+    longitude: located ? data.locationLng : undefined,
+    parkrun: isKnownParkrun(data),
+    track: track && {
+      startedAt: track.startedAt.toDate(),
+      elapsedSeconds: track.elapsedSeconds,
+      route: track.route,
+    },
+  })
+  if (!raceQuery) {
     noPlace += 1
     continue
-  }
-
-  const raceQuery: RaceWeatherQuery = {
-    day,
-    latitude: data.locationLat,
-    longitude: data.locationLng,
-    ...(isKnownParkrun(data) ? { startTime: PARKRUN_START } : {}),
   }
   if (data.weather && raceWeatherAnswers(data.weather, raceQuery)) {
     alreadySet += 1
@@ -108,7 +114,10 @@ for (const event of events.docs) {
   }
 
   if (dryRun) {
-    console.log(`  would read ${event.id}: ${day}${raceQuery.startTime ? ` ${raceQuery.startTime}` : ''}`)
+    const hours = raceQuery.startedAt
+      ? `${raceQuery.startedAt} to ${raceQuery.finishedAt}`
+      : `${day}${raceQuery.startTime ? ` ${raceQuery.startTime}` : ''}`
+    console.log(`  would read ${event.id}: ${hours}`)
     written += 1
     continue
   }
