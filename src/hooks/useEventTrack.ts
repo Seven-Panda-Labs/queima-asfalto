@@ -10,6 +10,15 @@ export function useEventTrack(eventId: string | undefined) {
   const [track, setTrack] = useState<EventTrack | null>(null)
   const [loading, setLoading] = useState(Boolean(eventId && user))
 
+  // Reset while rendering, not in the effect: for one render the new event
+  // would otherwise read as loaded, with no track or the previous one's.
+  const [watching, setWatching] = useState(eventId)
+  if (watching !== eventId) {
+    setWatching(eventId)
+    setTrack(null)
+    setLoading(Boolean(eventId && user))
+  }
+
   useEffect(() => {
     if (!eventId || !user) {
       setTrack(null)

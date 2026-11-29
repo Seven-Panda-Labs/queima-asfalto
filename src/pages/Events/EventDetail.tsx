@@ -631,8 +631,9 @@ export function EventDetail() {
         ) : null}
 
         {forecastAvailable(event) ? <WeatherForecast key={event.id} event={event} /> : null}
-        {!isSharedView && raceWeatherQuery(event) ? (
-          <RaceWeather key={event.id} event={event} />
+        {/* After the track has loaded: with one, the race's own hours are read. */}
+        {!isSharedView && !trackLoading && raceWeatherQuery(event, track) ? (
+          <RaceWeather key={event.id} event={event} track={track} />
         ) : null}
 
         {!isSharedView && event.notes ? (

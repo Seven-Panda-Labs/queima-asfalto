@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import type { WeatherCondition } from '../../../shared/weather/raceWeather'
+import { resolveIntlLocale } from '../../i18n/locale'
 import { ExternalLinkIcon } from '../icons/actionIcons'
 
 const CONDITION_EMOJI: Record<WeatherCondition, string> = {
@@ -15,6 +16,8 @@ const CONDITION_EMOJI: Record<WeatherCondition, string> = {
 
 type CardWeather = {
   startTime?: string
+  startedAt?: string
+  finishedAt?: string
   condition: WeatherCondition
   temperatureLow: number
   temperatureHigh: number
@@ -31,13 +34,23 @@ export function WeatherCard({
   details: string
   note?: string
 }) {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const low = Math.round(weather.temperatureLow)
   const high = Math.round(weather.temperatureHigh)
+  const clock = (instant: string) =>
+    new Intl.DateTimeFormat(resolveIntlLocale(i18n.language), {
+      hour: '2-digit',
+      minute: '2-digit',
+    }).format(new Date(instant))
   const scope =
-    weather.startTime === undefined
-      ? t('weatherForecast.wholeDay')
-      : t('weatherForecast.atHour', { time: weather.startTime })
+    weather.startedAt && weather.finishedAt
+      ? t('weatherForecast.between', {
+          start: clock(weather.startedAt),
+          finish: clock(weather.finishedAt),
+        })
+      : weather.startTime === undefined
+        ? t('weatherForecast.wholeDay')
+        : t('weatherForecast.atHour', { time: weather.startTime })
 
   return (
     <section className="mt-6 rounded-lg border border-border bg-surface p-5">

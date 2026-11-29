@@ -1574,6 +1574,7 @@
     "wind": "Wind: {{speed}} km/h",
     "wholeDay": "The day's low and high.",
     "atHour": "At {{time}}, local start time.",
+    "between": "From {{start}} to {{finish}}, during the race.",
     "trend": "More than a week out, this is only a trend.",
     "source": "Data: Open-Meteo"
   },

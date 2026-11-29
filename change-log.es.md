@@ -9,7 +9,7 @@
 ### Añadido
 
 - **Previsión meteorológica:** en las dos semanas antes de una carrera con ubicación, la página del evento muestra el tiempo previsto para el día: cielo, temperatura, lluvia y viento. En un parkrun, a las 9:00.
-- **Condiciones en la carrera:** la página de una carrera ya corrida, con ubicación, muestra el tiempo que hizo ese día: cielo, temperatura, lluvia, viento y punto de rocío. También en las carreras antiguas. En un parkrun, a las 9:00.
+- **Condiciones en la carrera:** la página de una carrera ya corrida, con ubicación, muestra el tiempo que hizo ese día: cielo, temperatura, lluvia, viento y punto de rocío. Con archivo de actividad, en las horas de la carrera y en el punto de salida. También en las carreras antiguas. En un parkrun sin archivo, a las 9:00.
 
 ---
 

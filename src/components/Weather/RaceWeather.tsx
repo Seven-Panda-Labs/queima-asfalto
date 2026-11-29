@@ -1,29 +1,31 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { Event } from '../../types/Event'
+import type { EventTrack } from '../../types/EventTrack'
 import { resolveIntlLocale } from '../../i18n/locale'
 import { raceWeatherQuery, saveRaceWeather } from '../../services/raceWeather'
 import {
   fetchRaceWeather,
   raceWeatherAnswers,
   type RaceWeather as Conditions,
+  type RaceWeatherQuery,
 } from '../../../shared/weather/raceWeather'
 import { WeatherCard } from './WeatherCard'
 
-function storedConditions(event: Event): Conditions | null {
-  const query = raceWeatherQuery(event)
-  return query && event.weather && raceWeatherAnswers(event.weather, query) ? event.weather : null
+function answering(weather: Conditions | null | undefined, query: RaceWeatherQuery | null) {
+  return weather && query && raceWeatherAnswers(weather, query) ? weather : null
 }
 
 /** The conditions a race was run in, read from the archive the first time the owner opens it. */
-export function RaceWeather({ event }: { event: Event }) {
+export function RaceWeather({ event, track }: { event: Event; track: EventTrack | null }) {
   const { t, i18n } = useTranslation()
   const [read, setRead] = useState<Conditions | null>(null)
-  const conditions = storedConditions(event) ?? read
+  const query = raceWeatherQuery(event, track)
+  const conditions = answering(event.weather, query) ?? answering(read, query)
 
   useEffect(() => {
-    const query = raceWeatherQuery(event)
-    if (!query || storedConditions(event)) return
+    const query = raceWeatherQuery(event, track)
+    if (!query || answering(event.weather, query) || answering(read, query)) return
 
     let cancelled = false
     fetchRaceWeather(query)
@@ -36,7 +38,7 @@ export function RaceWeather({ event }: { event: Event }) {
     return () => {
       cancelled = true
     }
-  }, [event])
+  }, [event, track, read])
 
   if (!conditions) return null
 

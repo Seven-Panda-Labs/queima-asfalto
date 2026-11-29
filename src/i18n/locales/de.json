@@ -1574,6 +1574,7 @@
     "wind": "Wind: {{speed}} km/h",
     "wholeDay": "Tiefst- und Höchstwert des Tages.",
     "atHour": "Um {{time}} Uhr Ortszeit, zum Start.",
+    "between": "Von {{start}} bis {{finish}} Uhr, während des Rennens.",
     "trend": "Mehr als eine Woche voraus ist das nur ein Trend.",
     "source": "Daten: Open-Meteo"
   },

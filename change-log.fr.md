@@ -9,7 +9,7 @@
 ### Ajouté
 
 - **Prévisions météo :** dans les deux semaines avant une course avec un lieu, la page de l'événement affiche le temps prévu pour le jour : ciel, température, pluie et vent. Pour un parkrun, à 9 h.
-- **Conditions de course :** la page d'une course déjà courue, avec un lieu, affiche le temps qu'il faisait ce jour-là : ciel, température, pluie, vent et point de rosée. Aussi pour les courses anciennes. Pour un parkrun, à 9 h.
+- **Conditions de course :** la page d'une course déjà courue, avec un lieu, affiche le temps qu'il faisait ce jour-là : ciel, température, pluie, vent et point de rosée. Avec un fichier d'activité, sur les heures de la course et au lieu du départ. Aussi pour les courses anciennes. Pour un parkrun sans fichier, à 9 h.
 
 ---
 
