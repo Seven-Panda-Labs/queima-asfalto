@@ -117,6 +117,10 @@
     "minimatch@10.2.5": {
       "brace-expansion": "^5.0.9"
     },
-    "@babel/plugin-transform-runtime": "^7.29.0"
+    "@babel/plugin-transform-runtime": "^7.29.0",
+    "license-checker-rseidelsohn": {
+      "@npmcli/arborist": "^10.0.5",
+      "@npmcli/package-json": "^8.0.1"
+    }
   }
 }
