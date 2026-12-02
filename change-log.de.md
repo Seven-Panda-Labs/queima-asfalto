@@ -4,6 +4,18 @@
 
 ---
 
+## [1.102.0] - 2026-12-02
+
+### Hinzugefügt
+
+- **Status in der Liste:** unter Events lässt sich der Status eines Rennens direkt in der Liste ändern, ohne das Formular zu öffnen.
+
+### Geändert
+
+- **Verletzung oder Krankheit:** der Grund Verletzung, für ein Rennen ohne Ergebnis, umfasst jetzt auch Krankheit.
+
+---
+
 ## [1.101.0] - 2026-11-29
 
 ### Hinzugefügt

@@ -180,7 +180,9 @@
     "editEvent": "Editar evento",
     "registerResults": "Registrar resultados",
     "deleteEvent": "Eliminar evento",
-    "recoverBucket": "Recuperar a la bucket list"
+    "recoverBucket": "Recuperar a la bucket list",
+    "statusOf": "Estado de \"{{name}}\"",
+    "statusChanged": "Estado de \"{{name}}\": {{status}}."
   },
   "eventDetail": {
     "title": "Evento",
@@ -1545,7 +1547,7 @@
     "promptHint": "Queda en la carrera. Un abandono cuenta como carrera empezada, y sigue fuera de ritmos, récords y predicciones.",
     "reasons": {
       "dnf": "Abandoné",
-      "injury": "Lesión",
+      "injury": "Lesión o enfermedad",
       "did_not_go": "No fui",
       "cancelled_by_organiser": "Cancelada por la organización",
       "travel": "El viaje se cayó",

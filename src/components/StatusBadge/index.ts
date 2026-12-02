@@ -1,1 +1,1 @@
-export { StatusBadge, statusDotColor, PRIMARY_COLOR } from './StatusBadge'
+export { StatusBadge, StatusSelect, statusDotColor, PRIMARY_COLOR } from './StatusBadge'

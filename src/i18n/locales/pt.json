@@ -180,7 +180,9 @@
     "editEvent": "Editar evento",
     "registerResults": "Registar resultados",
     "deleteEvent": "Apagar evento",
-    "recoverBucket": "Recuperar para bucket list"
+    "recoverBucket": "Recuperar para bucket list",
+    "statusOf": "Estado de \"{{name}}\"",
+    "statusChanged": "Estado de \"{{name}}\": {{status}}."
   },
   "eventDetail": {
     "title": "Evento",
@@ -1545,7 +1547,7 @@
     "promptHint": "Fica na prova. Uma desistência conta como prova começada, e continua fora de ritmos, recordes e previsões.",
     "reasons": {
       "dnf": "Desisti a meio",
-      "injury": "Lesão",
+      "injury": "Lesão ou doença",
       "did_not_go": "Não fui",
       "cancelled_by_organiser": "Cancelada pela organização",
       "travel": "A viagem falhou",

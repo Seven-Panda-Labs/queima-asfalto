@@ -10,6 +10,7 @@
  */
 export const OUTCOME_REASONS = [
   'dnf',
+  // Illness too: nothing reacts to the difference.
   'injury',
   'did_not_go',
   'cancelled_by_organiser',

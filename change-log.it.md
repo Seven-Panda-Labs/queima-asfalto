@@ -4,6 +4,18 @@
 
 ---
 
+## [1.102.0] - 2026-12-02
+
+### Aggiunto
+
+- **Stato nell'elenco:** in Eventi, lo stato di una gara si cambia direttamente nell'elenco, senza aprire il modulo.
+
+### Modificato
+
+- **Infortunio o malattia:** il motivo Infortunio, per una gara senza risultato, ora include anche la malattia.
+
+---
+
 ## [1.101.0] - 2026-11-29
 
 ### Aggiunto

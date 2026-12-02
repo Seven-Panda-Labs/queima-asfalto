@@ -4,6 +4,18 @@
 
 ---
 
+## [1.102.0] - 2026-12-02
+
+### Adicionado
+
+- **Estado na lista:** em Eventos, o estado de uma prova muda-se na própria lista, sem abrir o formulário.
+
+### Alterado
+
+- **Lesão ou doença:** a razão Lesão, para uma prova sem resultado, passa a incluir doença.
+
+---
+
 ## [1.101.0] - 2026-11-29
 
 ### Adicionado

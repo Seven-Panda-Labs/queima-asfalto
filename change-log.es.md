@@ -4,6 +4,18 @@
 
 ---
 
+## [1.102.0] - 2026-12-02
+
+### Añadido
+
+- **Estado en la lista:** en Eventos, el estado de una carrera se cambia en la propia lista, sin abrir el formulario.
+
+### Cambiado
+
+- **Lesión o enfermedad:** la razón Lesión, para una carrera sin resultado, ahora incluye enfermedad.
+
+---
+
 ## [1.101.0] - 2026-11-29
 
 ### Añadido

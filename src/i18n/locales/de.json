@@ -180,7 +180,9 @@
     "editEvent": "Event bearbeiten",
     "registerResults": "Ergebnisse erfassen",
     "deleteEvent": "Event löschen",
-    "recoverBucket": "Zur Bucket List zurückholen"
+    "recoverBucket": "Zur Bucket List zurückholen",
+    "statusOf": "Status von „{{name}}“",
+    "statusChanged": "Status von „{{name}}“: {{status}}."
   },
   "eventDetail": {
     "title": "Event",
@@ -1545,7 +1547,7 @@
     "promptHint": "Es bleibt am Rennen. Ein DNF zählt als gestartetes Rennen und bleibt aus Tempo, Rekorden und Prognosen heraus.",
     "reasons": {
       "dnf": "Ausgestiegen",
-      "injury": "Verletzung",
+      "injury": "Verletzung oder Krankheit",
       "did_not_go": "Nicht hingegangen",
       "cancelled_by_organiser": "Vom Veranstalter abgesagt",
       "travel": "Reise geplatzt",

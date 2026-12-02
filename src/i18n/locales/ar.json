@@ -184,7 +184,9 @@
     "editEvent": "تعديل الفعالية",
     "registerResults": "تسجيل النتائج",
     "deleteEvent": "حذف الفعالية",
-    "recoverBucket": "استرجاع إلى قائمة الأحلام"
+    "recoverBucket": "استرجاع إلى قائمة الأحلام",
+    "statusOf": "حالة «{{name}}»",
+    "statusChanged": "حالة «{{name}}»: {{status}}."
   },
   "eventDetail": {
     "title": "الفعالية",
@@ -1569,7 +1571,7 @@
     "promptHint": "يبقى على السباق. الانسحاب يُحسب سباقا بدأته، ويظل خارج الإيقاعات والأرقام والتوقعات.",
     "reasons": {
       "dnf": "انسحبت",
-      "injury": "إصابة",
+      "injury": "إصابة أو مرض",
       "did_not_go": "لم أذهب",
       "cancelled_by_organiser": "أُلغي من المنظمين",
       "travel": "فشلت الرحلة",

@@ -180,7 +180,9 @@
     "editEvent": "Modifica evento",
     "registerResults": "Registra risultati",
     "deleteEvent": "Elimina evento",
-    "recoverBucket": "Riporta nella lista dei desideri"
+    "recoverBucket": "Riporta nella lista dei desideri",
+    "statusOf": "Stato di «{{name}}»",
+    "statusChanged": "Stato di «{{name}}»: {{status}}."
   },
   "eventDetail": {
     "title": "Evento",
@@ -1545,7 +1547,7 @@
     "promptHint": "Resta sulla gara. Un DNF conta come gara iniziata e resta fuori da passo, record e previsioni.",
     "reasons": {
       "dnf": "Mi sono ritirato",
-      "injury": "Infortunio",
+      "injury": "Infortunio o malattia",
       "did_not_go": "Non sono andato",
       "cancelled_by_organiser": "Annullata dall'organizzazione",
       "travel": "Il viaggio è saltato",

@@ -180,7 +180,9 @@
     "editEvent": "Edit event",
     "registerResults": "Record results",
     "deleteEvent": "Delete event",
-    "recoverBucket": "Recover to bucket list"
+    "recoverBucket": "Recover to bucket list",
+    "statusOf": "Status of \"{{name}}\"",
+    "statusChanged": "Status of \"{{name}}\": {{status}}."
   },
   "eventDetail": {
     "title": "Event",
@@ -1545,7 +1547,7 @@
     "promptHint": "It stays on the race. A DNF counts as a race started, and stays out of pace, records and predictions.",
     "reasons": {
       "dnf": "Dropped out",
-      "injury": "Injury",
+      "injury": "Injury or illness",
       "did_not_go": "Did not go",
       "cancelled_by_organiser": "Cancelled by the organiser",
       "travel": "Travel fell through",
