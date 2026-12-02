@@ -8,7 +8,7 @@ import {
   personalRecordRowClass,
 } from '../../components/PersonalRecordIndicator/PersonalRecordIndicator'
 import { VerifiedResultIndicator } from '../../components/VerifiedResultIndicator/VerifiedResultIndicator'
-import { StatusBadge } from '../../components/StatusBadge'
+import { StatusBadge, StatusSelect } from '../../components/StatusBadge'
 import { FilterBar, FilterGroup, FilterPill, FilterYears } from '../../components/FilterBar'
 import {
   BucketIcon,
@@ -127,6 +127,7 @@ export function Events() {
   const loading = isSharedView ? sharedEvents.loading : ownEvents.loading
   const error = isSharedView ? sharedEvents.error : ownEvents.error
   const removeEvent = ownEvents.removeEvent
+  const editEvent = ownEvents.editEvent
   const { races } = useRaces()
   const racesById = useMemo(() => new Map(races.map((race) => [race.id, race])), [races])
   // Only the table has a place for the link.
@@ -202,6 +203,17 @@ export function Events() {
       setSuccessMessage(null)
     } finally {
       setRecovering(false)
+    }
+  }
+
+  async function handleStatusChange(event: Event, status: EventStatus) {
+    try {
+      await editEvent(event.id, { status })
+      setSuccessMessage(
+        t('events.statusChanged', { name: event.name, status: formatEventStatusLabel(status) }),
+      )
+    } catch {
+      setSuccessMessage(null)
     }
   }
 
@@ -351,6 +363,16 @@ export function Events() {
                   const isRecord = personalRecordIds.has(event.id)
                   const race = event.raceId ? racesById.get(event.raceId) : undefined
                   const isAnchor = Boolean(race && isAnchorFor(race, event.date.getFullYear()))
+                  const statusPill = isSharedView ? (
+                    <StatusBadge status={event.status} />
+                  ) : (
+                    <StatusSelect
+                      status={event.status}
+                      date={event.date}
+                      label={t('events.statusOf', { name: event.name })}
+                      onChange={(next) => void handleStatusChange(event, next)}
+                    />
+                  )
 
                   return (
                   <tr
@@ -411,12 +433,12 @@ export function Events() {
                           className="inline-flex items-center gap-1 whitespace-nowrap"
                           title={t(`outcome.reasons.${event.outcomeReason}`)}
                         >
-                          <StatusBadge status={event.status} />
+                          {statusPill}
                           <span aria-hidden className="text-xs text-muted">ⓘ</span>
                           <span className="sr-only">{t(`outcome.reasons.${event.outcomeReason}`)}</span>
                         </span>
                       ) : (
-                        <StatusBadge status={event.status} />
+                        statusPill
                       )}
                     </td>
                     <td className={actionsCellClass(isRecord)}>

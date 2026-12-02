@@ -4,6 +4,18 @@
 
 ---
 
+## [1.102.0] - 2026-12-02
+
+### Ajouté
+
+- **Statut dans la liste :** dans Événements, le statut d'une course se change dans la liste même, sans ouvrir le formulaire.
+
+### Modifié
+
+- **Blessure ou maladie :** la raison Blessure, pour une course sans résultat, inclut désormais la maladie.
+
+---
+
 ## [1.101.0] - 2026-11-29
 
 ### Ajouté

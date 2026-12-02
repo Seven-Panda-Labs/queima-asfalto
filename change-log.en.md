@@ -4,6 +4,18 @@
 
 ---
 
+## [1.102.0] - 2026-12-02
+
+### Added
+
+- **Status in the list:** in Events, a race's status changes right in the list, without opening the form.
+
+### Changed
+
+- **Injury or illness:** the Injury reason, for a race with no result, now covers illness too.
+
+---
+
 ## [1.101.0] - 2026-11-29
 
 ### Added
